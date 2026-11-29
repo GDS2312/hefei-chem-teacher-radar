@@ -443,31 +443,47 @@
 
     <!-- 主导航 -->
     <nav class="nav-tabs">
-      <button class="nav-tab active" data-tab="radar" onclick="switchTab('radar')">今日行动雷达</button>
-      <button class="nav-tab" data-tab="calendar" onclick="switchTab('calendar')">关键节点日历</button>
-      <button class="nav-tab" data-tab="advisor" onclick="switchTab('advisor')">2026-2027 选岗参谋</button>
-      <button class="nav-tab" data-tab="health" onclick="switchTab('health')">信源与公众号监控</button>
+      <button class="nav-tab active" data-tab="radar" onclick="switchTab('radar')">🎯 教师编雷达（首页）</button>
+      <button class="nav-tab" data-tab="calendar" onclick="switchTab('calendar')">📅 关键节点日历</button>
+      <button class="nav-tab" data-tab="advisor" onclick="switchTab('advisor')">🧭 选岗参谋库</button>
+      <button class="nav-tab" data-tab="others" onclick="switchTab('others')">🗂 其他招考参考</button>
+      <button class="nav-tab" data-tab="health" onclick="switchTab('health')">📡 信源与公众号监控</button>
     </nav>
 
-    <!-- Panel 1: 今日行动雷达 -->
+    <!-- Panel 1: 今日行动雷达（100% 聚焦合肥教师编·化学） -->
     <section id="panel-radar" class="panel active">
       <div class="toolbar">
         <div class="chips" id="filterChips">
-          <button class="chip active" data-f="all">🔥 最新前沿（45天内）</button>
+          <button class="chip active" data-f="all">🔥 近期教师编动态</button>
           <button class="chip" data-f="red">🔴 近期紧急</button>
-          <button class="chip" data-f="yellow">🟡 近期关注</button>
           <button class="chip" data-f="chem">🧪 含化学</button>
           <button class="chip" data-f="comfort">⭐⭐⭐ 舒适首选</button>
           <button class="chip" data-f="formal">正式编制</button>
-          <button class="chip" data-f="d_class">事业编D类</button>
           <button class="chip" data-f="contract">编外/民办</button>
           <button class="chip" data-f="star">⭐ 我的重点盯</button>
-          <button class="chip" data-f="history">📦 往期历史</button>
+          <button class="chip" data-f="history">📦 往期教师公告</button>
           <button class="chip" data-f="folded">已折叠/排雷</button>
         </div>
-        <input class="search-box" id="searchInput" type="search" placeholder="搜索学校、区县、关键词..." />
+        <input class="search-box" id="searchInput" type="search" placeholder="搜索学校、区县、化学..." />
       </div>
       <div class="feed" id="feedList"></div>
+
+      <!-- 首页常驻：当前备考阶段 + 2027 舒适选岗核心目标速览 -->
+      <section style="margin-top:22px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:15px;font-weight:700;">🎯 核心目标锚点：2027 合肥高中化学「一保一冲一备」选岗速览</div>
+          <button class="btn-xs" onclick="switchTab('advisor')">查看全部 70 个化学岗 & 进面线 →</button>
+        </div>
+        <div class="strategy-grid" id="homeFocusCards"></div>
+      </section>
+    </section>
+
+    <!-- Panel 4 (新增): 其他招考参考（国企/非教师事业编等彻底隔离出首页） -->
+    <section id="panel-others" class="panel">
+      <div class="card" style="border-left-color:var(--ink-3);margin-bottom:12px;padding:12px 16px;">
+        <div style="font-size:13px;color:var(--ink-2);">本板块收纳抓取到的<strong>非教师类综合招考</strong>（如合肥市直/区县普通事业单位、国企、高校行政等），已与首页「合肥教师编·化学」主线彻底隔离，按需翻阅即可。</div>
+      </div>
+      <div class="feed" id="othersList"></div>
     </section>
 
     <!-- Panel 2: 关键节点日历 -->
@@ -590,7 +606,7 @@
       document.getElementById("milestoneStrip").innerHTML = msHtml;
 
       const items = DATA.items || [];
-      const activeItems = items.filter(i => i.level !== "folded" && i.level !== "history");
+      const activeItems = items.filter(i => !["folded", "history", "other"].includes(i.level));
       const red = activeItems.filter(i => i.level === "red").length;
       const yellow = activeItems.filter(i => i.level === "yellow").length;
       const chem = activeItems.filter(i => i.chem_count > 0 || (i.title + i.summary).includes("化学")).length;
@@ -648,7 +664,7 @@
         } else if (activeFilter === "folded") {
           if (!(it.level === "folded" || st.ignored)) return false;
         } else {
-          if (it.level === "folded" || it.level === "history" || st.ignored) return false;
+          if (["folded", "history", "other"].includes(it.level) || st.ignored) return false;
           if (activeFilter === "red" && it.level !== "red") return false;
           if (activeFilter === "yellow" && it.level !== "yellow") return false;
           if (activeFilter === "chem" && !(it.chem_count > 0 || (it.title + it.summary).includes("化学"))) return false;
@@ -769,7 +785,7 @@
       const st = hist.strategy || {};
       document.getElementById("strategySummary").textContent = st.summary || "";
 
-      document.getElementById("strategyCards").innerHTML = (st.cards || []).map(c => `
+      const cardsHtml = (st.cards || []).map(c => `
         <div class="strategy-card">
           <div class="badge ${c.stars === 3 ? "green" : (c.stars === 2 ? "blue" : "amber")}">${"⭐".repeat(c.stars)} ${esc(c.tier)}</div>
           <h3>${esc(c.target)}</h3>
@@ -779,6 +795,9 @@
           <div class="strategy-kv"><strong>优势：</strong>${esc(c.pros)}</div>
           <div class="strategy-kv" style="color:var(--amber);"><strong>注意：</strong>${esc(c.caution)}</div>
         </div>`).join("");
+      document.getElementById("strategyCards").innerHTML = cardsHtml;
+      const homeCards = document.getElementById("homeFocusCards");
+      if (homeCards) homeCards.innerHTML = cardsHtml;
 
       const rows = (hist.positions_2026 || []).filter(r => advisorFilter === "all" || r.comfort === advisorFilter);
       document.getElementById("advisorTableBody").innerHTML = rows.map(r => {
@@ -860,10 +879,34 @@
       renderFeed();
     });
 
+    function renderOthers() {
+      const others = (DATA.items || []).filter(i => i.level === "other");
+      const el = document.getElementById("othersList");
+      if (!el) return;
+      if (!others.length) {
+        el.innerHTML = `<div class="empty">近期暂无其他综合招考条目。</div>`;
+        return;
+      }
+      el.innerHTML = others.map(it => `
+        <article class="card">
+          <div class="card-meta">
+            ${freshnessBadge(it.published_at, "green")}
+            <span class="badge gray">${esc(it.region)}</span>
+            <span class="badge gray">其他综合招考</span>
+          </div>
+          <a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          <div class="card-foot">
+            <div>来源：<strong>${esc(it.source_name)}</strong> · ${esc(it.published_at || "近期")}</div>
+            <a class="btn-link" href="${esc(it.url)}" target="_blank" rel="noopener">看原文 →</a>
+          </div>
+        </article>`).join("");
+    }
+
     renderHeaderAndKpis();
     renderFeed();
     renderCalendar();
     renderAdvisor();
+    renderOthers();
     renderHealth();
   </script>
 </body>

@@ -140,22 +140,34 @@ def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -
     deadline, deadline_label = extract_deadline(full_text)
     stale, stale_reason = is_stale_item(title, pub_date, deadline, max_age_days=45)
 
-    # 1. 分类判定（正式编 / 事业编D类 / 编外民办 / 政策大纲 / 参考资讯）
-    category = "info"
-    if any(k in full_text for k in ["编外", "校聘", "聘任制", "民办", "代课", "劳务派遣", "百花中学", "大志中学"]):
-        category = "contract"
-    elif any(k in full_text for k in ["事业单位", "D类", "职测", "综应"]):
-        category = "d_class"
-    elif any(k in full_text for k in ["大纲", "政策", "通知", "工作意见", "时间安排"]) and "招聘公告" not in title:
-        category = "policy"
-    elif any(k in full_text for k in ["新任教师", "公开招聘", "教师招聘", "教师招考", "笔试成绩", "资格复审", "面试", "报名情况", "拟聘", "体检", "岗位表"]):
-        category = "formal"
+    # 1. 严格区分：合肥/安徽教师考编主赛道 vs 其他招考参考（国企/普通事业编/非招考通知）
+    other_cities = ["蚌埠", "亳州", "灵璧", "芜湖", "马鞍山", "安庆", "阜阳", "宿州", "六安", "宣城", "淮南", "淮北", "铜陵", "池州", "黄山", "滁州"]
+    is_other_city = any(c in title for c in other_cities) and ("合肥" not in title)
 
-    # 过滤明显与教育/教师/化学无关的单一委办局事业单位公示（如发改委/巡视新闻/审计/出版等）
-    non_edu_noise = any(
-        k in title
-        for k in ["发展和改革委员会", "国有企业", "国企", "社区工作者", "辅警", "巡视", "出版专业", "审计专业", "卫生专业", "护士", "采购项目", "足球", "田径", "社区教育", "诵写讲", "涉外经济职业学院", "重点企业"]
-    ) and not any(k in title for k in ["教师", "化学", "中学", "高中", "教体", "教育厅"])
+    teacher_subject_kws = ["教师", "教招", "招教", "考编", "新任教师", "高中化学", "初中化学", "中学化学", "化学教师", "教资", "教师资格", "特岗", "中小学"]
+    exam_action_kws = ["招聘", "招考", "公开招聘", "大纲", "统考", "笔试", "面试", "资格复审", "拟聘", "拟录", "录用", "体检", "补检", "考察", "递补", "报名", "编外", "校聘", "岗位", "教师资格考试", "教师资格认定"]
+    campus_admin_noise = ["辩论赛", "培训交流", "教学实践能力评比", "职称评审", "专业技术资格", "助学金", "摸底表", "招标", "采购", "足球", "田径", "社区教育", "诵写讲", "巡视", "涉外经济职业学院", "银龄讲学", "优秀教师定向培养"]
+
+    has_teacher_subject = any(k in title for k in teacher_subject_kws) or ("化学" in title)
+    has_exam_action = any(k in title for k in exam_action_kws)
+    is_campus_noise = any(k in title for k in campus_admin_noise)
+    is_teacher_exam_core = has_teacher_subject and has_exam_action and (not is_campus_noise) and (not is_other_city)
+
+    # 分类判定：formal(教师正式编) / contract(编外民办) / policy(教师政策大纲/教资) / other_job(其他招考参考) / info
+    category = "other_job"
+    if is_teacher_exam_core:
+        if any(k in full_text for k in ["编外", "校聘", "聘任制", "民办", "代课", "劳务派遣", "百花中学", "大志中学"]):
+            category = "contract"
+        elif any(k in title for k in ["大纲", "教师资格", "教资", "政策", "工作意见", "时间安排"]):
+            category = "policy"
+        else:
+            category = "formal"
+    elif any(k in title for k in ["事业单位", "D类", "国有企业", "国企", "重点企业", "高层次人才", "遴选", "选调", "公务员"]):
+        category = "other_job"
+    else:
+        category = "info"
+
+    non_edu_noise = is_campus_noise or is_other_city
 
     # 2. 资格自动核验（本科应用化学 070302 + 硕士物理化学 070304 + 高中化学教资）
     eligibility = "check"
@@ -243,11 +255,15 @@ def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -
         level = "folded"
     elif eligibility == "excluded":
         level = "folded"
+    elif category == "other_job":
+        # 非教师类综合招考（国企/普通事业编/高校行政等）绝不进首页，统一隔离至「其他招考参考」板块
+        level = "other" if not stale else "folded"
+    elif not is_teacher_exam_core:
+        level = "folded"
     elif stale:
-        # 往期/已过期公告绝不再亮红灯或黄灯，自动沉降到 history 往期档案
+        # 往期/已过期教师公告自动沉降到 history 往期档案
         level = "history"
     elif not pub_date:
-        # 无明确发布日期的常驻页面链接，归为参考绿灯而不抢占红/黄灯
         level = "green"
     elif (
         (category == "formal" and is_hefei and has_chem)
@@ -257,7 +273,7 @@ def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -
     ):
         level = "red"
         score += 25
-    elif (category in ("formal", "d_class", "policy") and (is_hefei or is_anhui_policy)) or (category == "contract" and has_chem):
+    elif category in ("formal", "policy", "contract"):
         level = "yellow"
     else:
         level = "green"
