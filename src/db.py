@@ -217,7 +217,14 @@ def get_all_items(limit: int = 300, db_path: Path = DB_PATH) -> List[Dict[str, A
             """
             SELECT * FROM items
             ORDER BY
-                CASE level WHEN 'red' THEN 1 WHEN 'yellow' THEN 2 WHEN 'green' THEN 3 WHEN 'history' THEN 4 ELSE 5 END,
+                CASE level
+                    WHEN 'urgent' THEN 1
+                    WHEN 'notice' THEN 2
+                    WHEN 'reference' THEN 3
+                    WHEN 'history' THEN 4
+                    WHEN 'other' THEN 5
+                    ELSE 6
+                END,
                 published_at DESC,
                 score DESC,
                 id DESC
@@ -249,7 +256,7 @@ def get_latest_health(db_path: Path = DB_PATH) -> List[Dict[str, Any]]:
 def get_unpushed_red_items(db_path: Path = DB_PATH) -> List[Dict[str, Any]]:
     with get_conn(db_path) as conn:
         rows = conn.execute(
-            "SELECT * FROM items WHERE level = 'red' AND pushed_feishu = 0 ORDER BY score DESC"
+            "SELECT * FROM items WHERE level = 'urgent' AND pushed_feishu = 0 ORDER BY score DESC"
         ).fetchall()
     result = []
     for r in rows:

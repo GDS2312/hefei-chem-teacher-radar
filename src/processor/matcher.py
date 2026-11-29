@@ -1,9 +1,9 @@
-"""考生画像匹配、专业代码排雷、舒适度星级、红黄蓝灯分级与白话摘要引擎。"""
+"""考生画像匹配、专业代码排雷、四层信息定位（紧急/重点通知/仅供参考/长期原则）与精准事实提炼引擎。"""
 from __future__ import annotations
 
 import hashlib
 import re
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
@@ -31,30 +31,28 @@ def detect_region(title: str, body: str = "", default_region: str = "合肥全�
         ("巢湖市", ["巢湖"]),
         ("长丰县", ["长丰"]),
         ("庐江县", ["庐江"]),
-        ("市直", ["市直", "合肥一中", "合肥二中", "合肥三中", "合肥四中", "合肥五中", "合肥六中", "合肥七中", "合肥八中", "合肥九中", "合肥十中", "一六八", "实验高级中学"]),
+        ("市直", ["市直", "合肥一中", "合肥二中", "合肥三中", "合肥四中", "合肥五中", "合肥六中", "合肥七中", "合肥八中", "合肥九中", "合肥十中", "一六八", "实验高级中学", "第三十五中学"]),
         ("包河区", ["包河"]),
         ("蜀山区", ["蜀山"]),
         ("庐阳区", ["庐阳"]),
         ("瑶海区", ["瑶海"]),
-        ("高新区", ["高新区", "合肥高新"]),
-        ("经开区", ["经开区", "合肥经开"]),
+        ("高新区", ["高新区", "合肥高新", "中科大附中"]),
+        ("经开区", ["经开区", "合肥经开", "经济技术开发区"]),
         ("新站区", ["新站"]),
-        ("安徽省级", ["安徽省教育厅", "省统考", "全省中小学"]),
+        ("安徽省级", ["安徽省教育厅", "省统考", "全省中小学", "安徽省"]),
     ]
-    # 优先按标题判定，避免全市汇总公告因正文含多区县被误判成单一区县
     for name, kws in regions:
         if any(k in title for k in kws):
             return name
     if any(k in title for k in ["合肥市", "全市", "各县区", "报名情况"]):
         return "合肥全市"
     for name, kws in regions:
-        if any(k in body for k in kws):
+        if any(k in body[:1500] for k in kws):
             return name
     return default_region
 
 
 def extract_deadline(text: str) -> Tuple[str, str]:
-    """抽取报名/缴费/确认/笔试等截止日期（YYYY-MM-DD）。"""
     patterns = [
         (r"报名[^。\n]{0,25}?至\s*(202[6-9])年(\d{1,2})月(\d{1,2})日", "报名截止"),
         (r"缴费[^。\n]{0,25}?至\s*(202[6-9])年(\d{1,2})月(\d{1,2})日", "缴费截止"),
@@ -68,22 +66,19 @@ def extract_deadline(text: str) -> Tuple[str, str]:
         if m:
             y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
             try:
-                dt = date(y, mo, d)
-                return dt.strftime("%Y-%m-%d"), label
+                return date(y, mo, d).strftime("%Y-%m-%d"), label
             except ValueError:
                 pass
     return "", ""
 
 
 def extract_publish_date(text: str, url: str = "") -> str:
-    # 1. 优先匹配文本中明确带年月日的日期
     m = re.search(r"(202[4-9])[-./年](\d{1,2})[-./月](\d{1,2})", text)
     if m:
         try:
             return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).strftime("%Y-%m-%d")
         except ValueError:
             pass
-    # 2. 尝试从 URL 中提取 /2026/1019/ 或 /20261019/
     if url:
         m_url = re.search(r"/(202[4-9])[/-]?(\d{2})[/-]?(\d{2})/", url)
         if m_url:
@@ -91,29 +86,21 @@ def extract_publish_date(text: str, url: str = "") -> str:
                 return date(int(m_url.group(1)), int(m_url.group(2)), int(m_url.group(3))).strftime("%Y-%m-%d")
             except ValueError:
                 pass
-    # 3. 抽不到明确日期时绝不伪造“今天”，返回空字符串
     return ""
 
 
 def is_stale_item(title: str, pub_date: str, deadline: str, max_age_days: int = 45) -> Tuple[bool, str]:
-    """判断条目是否属于往期历史/已过期，防止旧公告霸占“今日前沿”首屏。"""
     today = date.today()
-
-    # 1. 明确截止日期已过
     if deadline:
         try:
             if date.fromisoformat(deadline) < today:
                 return True, f"已过截止日({deadline})"
         except ValueError:
             pass
-
-    # 2. 标题明确标注往年（2024/2025）或当年上半年（当现在已 ≥ 10 月）
-    if any(y in title for y in ("2023年", "2024年", "2025年")):
+    if any(y in title for y in ("2022年", "2023年", "2024年", "2025年")):
         return True, "往年历史公告"
     if today.month >= 10 and "2026年度上半年" in title:
         return True, "往期上半年公告"
-
-    # 3. 发布日期距今超过 max_age_days（默认 45 天）
     if pub_date:
         try:
             age = (today - date.fromisoformat(pub_date)).days
@@ -121,12 +108,71 @@ def is_stale_item(title: str, pub_date: str, deadline: str, max_age_days: int = 
                 return True, f"发布已超 {age} 天"
         except ValueError:
             pass
-
     return False, ""
 
 
+def _build_structured_summary(
+    title: str,
+    body: str,
+    bucket: str,
+    category: str,
+    has_real_chem: bool,
+    chem_positions: List[Dict[str, Any]],
+    eligibility_reason: str,
+    deadline: str,
+    deadline_label: str,
+    region: str,
+) -> str:
+    """从原文与附件提炼真实、易懂的行动要点，杜绝千篇一律的废话模板。"""
+    if chem_positions:
+        schools = []
+        for r in chem_positions:
+            for k, v in r.items():
+                if any(w in k for w in ("单位", "学校", "岗位")) and v and v not in schools:
+                    schools.append(v)
+                    break
+        school_str = "、".join(schools[:4]) + ("等" if len(schools) > 4 else "")
+        next_step = f"核对附件化学岗明细（{eligibility_reason}）" + (f"，{deadline_label} {deadline}" if deadline else "")
+        return f"附件实测抽出 {len(chem_positions)} 条化学岗（涉及：{school_str or region}）。建议：{next_step}。"
+
+    # 针对“仅供参考（录取/公示/补检/报名情况）”给出明确人话定位
+    if bucket == "reference":
+        if any(k in title for k in ("拟聘", "录用", "公示")):
+            return f"【仅供参考 · 无需操作】{region}上一轮招聘的拟聘/录用结果公示，可用来观察该区录用节奏与进面门槛。"
+        if any(k in title for k in ("补检", "体检", "考察", "递补")):
+            return f"【仅供参考 · 无需操作】{region}上一轮招考的体检/补检/考察进度通知，仅作考情进度参考。"
+        if "报名情况" in title or "报名人数" in title:
+            return "【仅供参考 · 选岗数据】官方报名人数统计，报名季用来避开 30:1 以上扎堆岗。"
+        return f"【仅供参考】{region}招考过程/结果类动态，无需立即操作。"
+
+    # 针对“重点通知/公告”提炼真实信息（尽量从正文抽取关键句）
+    snippet = ""
+    if body:
+        # 抽一条含关键数字/时间/招聘对象的真实句子
+        for sent in re.split(r"[。！？\n]", body):
+            s = sent.strip()
+            if 15 <= len(s) <= 110 and any(k in s for k in ("化学", "招聘", "名", "报名", "笔试", "大纲", "资格", "学历", "硕士", "本科")):
+                if not any(bad in s for bad in ("网站地图", "无障碍", "版权所有", "ICP备", "公网安备")):
+                    snippet = s
+                    break
+
+    if has_real_chem:
+        base = f"原文直接涉及化学学科。{snippet or '请点击原文核对具体岗位条件与报名方式'}。"
+    elif category == "policy" and "大纲" in title:
+        base = f"省/市笔试大纲核心文件（合肥单招沿用省大纲）。建议：立即对照核查化学与教综考点变动。"
+    elif category == "contract":
+        base = f"编外/民办校招动态（可作积累高中教学经历跳板）。{snippet or ''}"
+    elif category == "formal":
+        base = f"{region}教师编正式招考通知。{snippet or '待岗位表发布后自动解析化学岗。'}"
+    else:
+        base = snippet or f"{region}招考相关通知，点击原文查看详情。"
+
+    if deadline:
+        base += f" ⏰ {deadline_label}：{deadline}。"
+    return base.strip()
+
+
 def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -> Dict[str, Any]:
-    """对单条公告进行资格排雷、舒适度评级、红黄蓝灯分级、白话摘要生成。"""
     if profile is None:
         profile = load_profile()
 
@@ -138,46 +184,63 @@ def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -
     region = detect_region(title, body, item.get("region", "合肥全市"))
     pub_date = item.get("published_at") or extract_publish_date(full_text, item.get("url", ""))
     deadline, deadline_label = extract_deadline(full_text)
-    stale, stale_reason = is_stale_item(title, pub_date, deadline, max_age_days=45)
+    stale, _ = is_stale_item(title, pub_date, deadline, max_age_days=45)
 
-    # 1. 严格区分：合肥/安徽教师考编主赛道 vs 其他招考参考（国企/普通事业编/非招考通知）
+    # === 1. 地域与主题强白名单 ===
     other_cities = ["蚌埠", "亳州", "灵璧", "芜湖", "马鞍山", "安庆", "阜阳", "宿州", "六安", "宣城", "淮南", "淮北", "铜陵", "池州", "黄山", "滁州"]
     is_other_city = any(c in title for c in other_cities) and ("合肥" not in title)
 
-    teacher_subject_kws = ["教师", "教招", "招教", "考编", "新任教师", "高中化学", "初中化学", "中学化学", "化学教师", "教资", "教师资格", "特岗", "中小学"]
-    exam_action_kws = ["招聘", "招考", "公开招聘", "大纲", "统考", "笔试", "面试", "资格复审", "拟聘", "拟录", "录用", "体检", "补检", "考察", "递补", "报名", "编外", "校聘", "岗位", "教师资格考试", "教师资格认定"]
-    campus_admin_noise = ["辩论赛", "培训交流", "教学实践能力评比", "职称评审", "专业技术资格", "助学金", "摸底表", "招标", "采购", "足球", "田径", "社区教育", "诵写讲", "巡视", "涉外经济职业学院", "银龄讲学", "优秀教师定向培养"]
+    teacher_subject_kws = ["教师", "教招", "招教", "考编", "新任教师", "高中化学", "初中化学", "中学化学", "化学教师", "特岗", "中小学", "中学", "高中", "一中", "一六八"]
+    exam_action_kws = ["招聘", "招考", "公开招聘", "大纲", "统考", "笔试", "面试", "资格复审", "拟聘", "拟录", "录用", "体检", "补检", "考察", "递补", "报名", "编外", "校聘", "岗位", "定期注册"]
+    campus_admin_noise = [
+        "辩论赛", "培训交流", "教学实践能力评比", "职称评审", "专业技术资格",
+        "助学金", "摸底表", "招标", "采购", "足球", "田径", "社区教育", "诵写讲",
+        "巡视", "涉外经济职业学院", "银龄讲学", "优秀教师定向培养", "特级教师", "学科带头人", "教坛新星",
+        "备考专题", "老年大学", "兼职教师", "生活老师", "保育员", "保安", "宿管",
+        "初中学业水平考试", "高中学业水平", "单报名考生", "中考", "高考报名", "招生入学",
+    ]
+    is_too_short_nav = len(title) <= 8
+    is_vocational_task = any(k in title for k in ("职业技术学院", "任务型教师", "技师学院", "大学招聘")) and ("中学" not in title and "高中" not in title)
+
+    # 修复 Bug 3：已持高中化学教资，普通“教资考试/教资认定/教资面试”公告一律降噪折叠（只放行“定期注册”）
+    cert_held = bool(profile.get("candidate", {}).get("cert_held", True))
+    is_irrelevant_cert = cert_held and ("教师资格" in title) and ("定期注册" not in title)
 
     has_teacher_subject = any(k in title for k in teacher_subject_kws) or ("化学" in title)
     has_exam_action = any(k in title for k in exam_action_kws)
-    is_campus_noise = any(k in title for k in campus_admin_noise)
-    is_teacher_exam_core = has_teacher_subject and has_exam_action and (not is_campus_noise) and (not is_other_city)
+    is_campus_noise = any(k in title for k in campus_admin_noise) or is_too_short_nav
+    is_teacher_exam_core = has_teacher_subject and has_exam_action and (not is_campus_noise) and (not is_other_city) and (not is_irrelevant_cert) and (not is_vocational_task)
 
-    # 分类判定：formal(教师正式编) / contract(编外民办) / policy(教师政策大纲/教资) / other_job(其他招考参考) / info
+    # 细分：过程/结果参考类（录取/拟聘/补检/体检/报名人数）vs 通知公告类
+    is_reference_type = any(k in title for k in ["拟聘", "拟录", "录用公示", "补检", "体检结果", "体检考察", "考察结果", "递补体检", "报名情况", "报名人数", "成绩发布", "总成绩"])
+
+    # 分类
     category = "other_job"
     if is_teacher_exam_core:
-        if any(k in full_text for k in ["编外", "校聘", "聘任制", "民办", "代课", "劳务派遣", "百花中学", "大志中学"]):
+        if any(k in full_text for k in ["编外", "校聘", "聘任制", "民办", "代课", "劳务派遣", "百花中学", "大志中学", "实验高级中学冬季招聘"]):
             category = "contract"
-        elif any(k in title for k in ["大纲", "教师资格", "教资", "政策", "工作意见", "时间安排"]):
+        elif any(k in title for k in ["大纲", "政策", "工作意见", "时间安排", "定期注册"]):
             category = "policy"
         else:
             category = "formal"
-    elif any(k in title for k in ["事业单位", "D类", "国有企业", "国企", "重点企业", "高层次人才", "遴选", "选调", "公务员"]):
+    elif is_vocational_task or any(k in title for k in ["事业单位", "D类", "国有企业", "国企", "重点企业", "高层次人才", "遴选", "选调", "公务员"]):
         category = "other_job"
     else:
         category = "info"
 
-    non_edu_noise = is_campus_noise or is_other_city
+    # === 2. 修复 Bug 1：严格按原文与附件判断“是否真实命中化学” ===
+    # 绝不把摘要模板里自造的“化学”算进去
+    has_real_chem = (len(chem_positions) > 0) or ("化学" in title) or (bool(body) and "化学" in body)
 
-    # 2. 资格自动核验（本科应用化学 070302 + 硕士物理化学 070304 + 高中化学教资）
+    # === 3. 资格排雷（安农大应用化学 070302 + 安大物理化学硕士 070304 + 高中化学教资）===
     eligibility = "check"
-    eligibility_reason = "请点原文核对具体岗位表"
+    eligibility_reason = "通用招考公告，待核对具体学科岗位表"
     hard_excludes = profile["filtering"]["hard_exclude_patterns"]
     fold_kws = profile["filtering"]["fold_keywords"]
     noise_kws = profile["filtering"]["noise_marketing_keywords"]
 
     is_hard_excluded = any(re.search(p, full_text) for p in hard_excludes)
-    is_folded = any(k in title for k in fold_kws) and ("化学" not in full_text)
+    is_folded = any(k in title for k in fold_kws) and (not has_real_chem)
     is_marketing = sum(1 for k in noise_kws if k in full_text) >= 2
 
     if is_hard_excluded:
@@ -186,63 +249,43 @@ def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -
     elif any(k in title for k in ["骨干教师引进", "公费师范生", "特级教师"]):
         eligibility = "excluded"
         eligibility_reason = "门槛不符（需博士/中级职称省奖或部属公费师范生）"
-    elif "应用化学" in full_text or "070302" in full_text or "化学类" in full_text or "0703" in full_text or "不限本科" in full_text:
+    elif has_real_chem and any(k in full_text for k in ("070302", "应用化学", "化学类", "0703", "不限本科")):
         eligibility = "eligible"
-        eligibility_reason = "符合：应用化学(070302) + 物理化学硕士(0703) + 高中化学教资"
-    elif "高中化学" in full_text or "中学化学" in full_text or "初中化学" in full_text or len(chem_positions) > 0:
+        eligibility_reason = "核验通过：符合安农大应用化学(070302)+安大物理化学硕士(0703)"
+    elif has_real_chem:
         eligibility = "eligible"
-        eligibility_reason = "含化学岗，硕士+高中化学教资大概率可报（仍需核对岗位表）"
+        eligibility_reason = "含化学岗，硕士+高中化学教资高匹配（仍需核对是否认070302）"
+    elif is_reference_type:
+        eligibility = "check"
+        eligibility_reason = "过程/结果公示类，仅作考情参考"
 
-    # 3. 舒适度评级
+    # === 4. 修复 Bug 2：舒适度标签只对招聘公告/岗位打标，且只查标题与化学岗位学校，不误扫正文 ===
     prefs = profile["preference_tiers"]
     comfort_tier = "normal"
     comfort_stars = 0
     comfort_note = ""
-    if any(k in full_text for k in prefs["high_pressure_warning"]["keywords"]):
-        comfort_tier = "warning"
-        comfort_stars = 1
-        comfort_note = prefs["high_pressure_warning"]["note"]
-    elif any(k in full_text for k in prefs["tier1_preferred"]["keywords"]):
-        comfort_tier = "tier1"
-        comfort_stars = 3
-        comfort_note = prefs["tier1_preferred"]["note"]
-    elif any(k in full_text for k in prefs["tier2_comfort_city"]["keywords"]):
-        comfort_tier = "tier2"
-        comfort_stars = 2
-        comfort_note = prefs["tier2_comfort_city"]["note"]
-    elif any(k in full_text for k in prefs["tier3_backup"]["keywords"]):
-        comfort_tier = "tier3"
-        comfort_stars = 1
-        comfort_note = prefs["tier3_backup"]["note"]
+    if is_teacher_exam_core and category in ("formal", "contract"):
+        school_scope = title + " " + " ".join(str(r) for r in chem_positions)
+        if any(k in school_scope for k in prefs["high_pressure_warning"]["keywords"]):
+            comfort_tier = "warning"
+            comfort_stars = 1
+            comfort_note = prefs["high_pressure_warning"]["note"]
+        elif any(k in school_scope for k in prefs["tier1_preferred"]["keywords"]):
+            comfort_tier = "tier1"
+            comfort_stars = 3
+            comfort_note = prefs["tier1_preferred"]["note"]
+        elif any(k in school_scope for k in prefs["tier2_comfort_city"]["keywords"]):
+            comfort_tier = "tier2"
+            comfort_stars = 2
+            comfort_note = prefs["tier2_comfort_city"]["note"]
+        elif any(k in school_scope for k in prefs["tier3_backup"]["keywords"]):
+            comfort_tier = "tier3"
+            comfort_stars = 1
+            comfort_note = prefs["tier3_backup"]["note"]
 
-    # 4. 红/黄/蓝/折叠 分级与打分
-    score = 0
-    has_chem = ("化学" in full_text) or (len(chem_positions) > 0)
-    is_hefei = any(k in full_text for k in ["合肥", "肥西", "肥东", "长丰", "巢湖", "庐江", "包河", "蜀山", "庐阳", "瑶海", "高新", "经开", "新站"])
-    is_anhui_policy = ("安徽" in full_text and any(k in full_text for k in ["大纲", "统考", "新任教师", "教师资格"]))
-
-    if item.get("source_tier") == "T1_CORE":
-        score += 30
-    elif item.get("source_tier") == "T1_DISTRICT":
-        score += 22
-    elif item.get("source_tier") == "T2_WECHAT":
-        score += 18
-    else:
-        score += 12
-
-    if is_hefei:
-        score += 25
-    elif is_anhui_policy:
-        score += 18
-
-    if has_chem:
-        score += 30
-    if category == "formal":
-        score += 20
-    elif category in ("policy", "d_class"):
-        score += 12
-    elif category == "contract":
-        score += 8
+    # === 5. 四层信息定位（level = urgent | notice | reference | history | other | folded）===
+    is_hefei = any(k in (title + " " + region) for k in ["合肥", "肥西", "肥东", "长丰", "巢湖", "庐江", "包河", "蜀山", "庐阳", "瑶海", "高新", "经开", "新站", "市直"])
+    is_anhui_policy = ("安徽" in title and any(k in title for k in ["大纲", "统考", "新任教师", "定期注册"]))
 
     days_left = None
     if deadline:
@@ -251,60 +294,58 @@ def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -
         except ValueError:
             days_left = None
 
-    if is_folded or is_marketing or non_edu_noise or (not is_hefei and not is_anhui_policy):
+    score = 0
+    if item.get("source_tier") == "T1_CORE":
+        score += 30
+    elif item.get("source_tier") == "T1_DISTRICT":
+        score += 24
+    elif item.get("source_tier") in ("T2_WECHAT_MIRROR", "T2_WECHAT"):
+        score += 20
+    else:
+        score += 12
+    if has_real_chem:
+        score += 35
+    if is_hefei:
+        score += 20
+
+    if is_folded or is_marketing or is_campus_noise or is_other_city or is_irrelevant_cert or (not is_hefei and not is_anhui_policy):
         level = "folded"
     elif eligibility == "excluded":
         level = "folded"
     elif category == "other_job":
-        # 非教师类综合招考（国企/普通事业编/高校行政等）绝不进首页，统一隔离至「其他招考参考」板块
         level = "other" if not stale else "folded"
     elif not is_teacher_exam_core:
         level = "folded"
     elif stale:
-        # 往期/已过期教师公告自动沉降到 history 往期档案
         level = "history"
     elif not pub_date:
-        level = "green"
+        level = "reference" if is_reference_type else "history"
+    elif is_reference_type:
+        # 拟聘公示、补检公示、体检结果、往期报名情况 -> 严格归入“仅供参考”层！
+        level = "reference"
     elif (
-        (category == "formal" and is_hefei and has_chem)
-        or (category == "formal" and is_hefei and any(k in title for k in ["公开招聘公告", "招聘公告", "报名情况", "各县区公告合集", "笔试成绩", "资格复审", "专业测试", "面试通知"]))
+        (category == "formal" and is_hefei and has_real_chem)
+        or (category == "formal" and is_hefei and any(k in title for k in ["公开招聘公告", "招聘公告", "各县区公告合集", "资格复审", "专业测试", "面试通知"]))
         or (is_anhui_policy and "大纲" in title)
-        or (days_left is not None and 0 <= days_left <= 5 and is_hefei)
+        or (days_left is not None and 0 <= days_left <= 7 and is_hefei)
     ):
-        level = "red"
-        score += 25
-    elif category in ("formal", "policy", "contract"):
-        level = "yellow"
+        level = "urgent"
+        score += 30
     else:
-        level = "green"
+        level = "notice"
 
-    # 5. 生成白话行动摘要（不依赖外部 API 即可稳定产出清晰结论）
-    parts: List[str] = []
-    if has_chem and chem_positions:
-        parts.append(f"附件已自动解析出 {len(chem_positions)} 条化学相关岗位")
-    elif has_chem:
-        parts.append("正文提及化学学科岗位/考情")
-    elif category == "formal":
-        parts.append("合肥教师编正式招考重要通告（含多学科，建议点开核对化学岗）")
-    elif category == "d_class":
-        parts.append("事业单位招考动态（可作正式编备选通道）")
-    elif category == "contract":
-        parts.append("编外/民办校招动态（可作入行积累经历跳板）")
-    elif category == "policy":
-        parts.append("省/市教育招考政策或考试大纲动态")
-    else:
-        parts.append("招考参考资讯")
-
-    if deadline:
-        parts.append(f"关键节点：{deadline_label} {deadline}")
-    if comfort_tier == "tier1":
-        parts.append("命中舒适首选池（低竞争/寒暑假完整）")
-    elif comfort_tier == "tier2":
-        parts.append("命中舒适市直梯队（薪资高/压力适中）")
-    elif comfort_tier == "warning":
-        parts.append("注意：涉及高压名校，结合自身预期权衡")
-
-    summary = "；".join(parts) + "。"
+    summary = _build_structured_summary(
+        title=title,
+        body=body,
+        bucket=level,
+        category=category,
+        has_real_chem=has_real_chem,
+        chem_positions=chem_positions,
+        eligibility_reason=eligibility_reason,
+        deadline=deadline,
+        deadline_label=deadline_label,
+        region=region,
+    )
 
     out = dict(item)
     out.update(
@@ -322,7 +363,8 @@ def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -
             "comfort_note": comfort_note,
             "deadline": deadline,
             "deadline_label": deadline_label,
-            "chem_count": len(chem_positions),
+            # chem_count: 附件抽出的化学岗数；若正文/标题真实含化学但无附件表，记 -1 标志或保留 0 并由 chem_positions / raw_text 判定
+            "chem_count": len(chem_positions) if chem_positions else (1 if has_real_chem else 0),
             "chem_positions": chem_positions,
             "score": score,
         }

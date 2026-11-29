@@ -88,9 +88,9 @@ def run_pipeline(mode: str = "daily", skip_wechat: bool = False, skip_push: bool
         is_new = upsert_item(evaluated)
         if is_new:
             new_count += 1
-            if evaluated["level"] == "red":
+            if evaluated["level"] == "urgent":
                 red_new += 1
-            elif evaluated["level"] == "yellow":
+            elif evaluated["level"] == "notice":
                 yellow_new += 1
 
     record_run(
@@ -101,7 +101,7 @@ def run_pipeline(mode: str = "daily", skip_wechat: bool = False, skip_push: bool
         red_count=red_new,
         yellow_count=yellow_new,
     )
-    print(f"  入库完成：新增 {new_count} 条（红灯 {red_new} / 黄灯 {yellow_new}）")
+    print(f"  入库完成：新增 {new_count} 条（紧急 {red_new} / 重点通知 {yellow_new}）", flush=True)
 
     # 5. 构建静态站
     out_html = build_static_site(mode=mode)

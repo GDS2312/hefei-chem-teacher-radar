@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>合肥高中化学考编雷达 · 每日情报与选岗参谋</title>
+  <title>合肥高中化学考编雷达 · 四层聚焦作战台</title>
   <style>
     :root {
-      --bg: #f7f6f2;
+      --bg: #f6f5f0;
       --surface: #ffffff;
-      --surface-soft: #f2f0ea;
-      --ink: #14181f;
-      --ink-2: #4b5563;
+      --surface-soft: #f1efe8;
+      --ink: #111827;
+      --ink-2: #374151;
       --ink-3: #6b7280;
-      --line: #e6e3da;
+      --line: #e5e2d9;
       --red: #dc2626;
       --red-soft: #fef2f2;
-      --amber: #d97706;
+      --amber: #b45309;
       --amber-soft: #fffbeb;
-      --green: #059669;
+      --green: #047857;
       --green-soft: #ecfdf5;
-      --blue: #2563eb;
+      --blue: #1d4ed8;
       --blue-soft: #eff6ff;
+      --slate: #475569;
+      --slate-soft: #f1f5f9;
       --radius: 14px;
-      --shadow: 0 1px 2px rgba(20,24,31,.04), 0 6px 20px rgba(20,24,31,.04);
+      --shadow: 0 1px 2px rgba(17,24,39,.04), 0 6px 18px rgba(17,24,39,.04);
     }
     * { box-sizing: border-box; }
     body {
@@ -39,137 +41,104 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(247, 246, 242, 0.9);
+      background: rgba(246, 245, 240, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 11px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, #0f172a, #1e3a5f);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: -0.5px;
+      color: #fff; display: grid; place-items: center;
+      font-weight: 800; font-size: 13px;
     }
-    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.2px; }
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.2px; }
     .brand-sub { font-size: 12px; color: var(--ink-3); }
     .profile-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 12px;
-      color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 999px;
+      font-size: 12px; color: var(--ink-2); font-weight: 500;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .dot.ok { background: var(--green); }
-    .dot.warn { background: var(--amber); }
-    .dot.err { background: var(--red); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--green); }
 
-    .wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px 20px 64px;
-    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 18px 20px 64px; }
 
-    /* 里程碑倒计时条 */
-    .milestone-strip {
+    /* 阶段指挥条 */
+    .phase-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 14px;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .milestone-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
       align-items: center;
-      gap: 8px;
+      box-shadow: var(--shadow);
     }
-    .milestone-name { font-size: 13px; font-weight: 600; color: var(--ink); }
-    .milestone-date { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
-    .milestone-days {
-      text-align: right;
-      flex-shrink: 0;
+    .phase-tag {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.2); color: #6ee7b7;
+      margin-bottom: 6px;
     }
-    .milestone-days strong {
-      display: block;
-      font-size: 20px;
-      line-height: 1.1;
-      color: #0f172a;
-      font-variant-numeric: tabular-nums;
+    .phase-title { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .phase-action { font-size: 13px; color: #cbd5e1; }
+    .ms-mini-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
     }
-    .milestone-days span { font-size: 11px; color: var(--ink-3); }
+    .ms-mini {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .ms-mini-name { font-size: 12px; color: #e2e8f0; font-weight: 600; line-height: 1.3; }
+    .ms-mini-date { font-size: 10.5px; color: #94a3b8; }
+    .ms-mini-days { text-align: right; flex-shrink: 0; }
+    .ms-mini-days strong { font-size: 18px; color: #fff; display: block; line-height: 1; font-variant-numeric: tabular-nums; }
+    .ms-mini-days span { font-size: 10px; color: #94a3b8; }
 
-    /* KPI 四格 */
+    /* 四格 KPI */
     .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 16px;
     }
     .kpi {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform .12s ease, border-color .12s ease;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 13px 16px;
+      box-shadow: var(--shadow); cursor: pointer;
+      transition: transform .12s, border-color .12s;
     }
-    .kpi:hover { transform: translateY(-1px); border-color: #cbd5e1; }
-    .kpi-label { font-size: 12px; color: var(--ink-3); display: flex; align-items: center; gap: 6px; }
-    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi:hover { transform: translateY(-1px); border-color: #94a3b8; }
+    .kpi-label { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
     .kpi-hint { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
     .kpi.red .kpi-val { color: var(--red); }
     .kpi.amber .kpi-val { color: var(--amber); }
-    .kpi.green .kpi-val { color: var(--green); }
+    .kpi.blue .kpi-val { color: var(--blue); }
 
-    /* 主导航 Tabs */
+    /* 主导航 */
     .nav-tabs {
-      display: flex;
-      gap: 6px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
-      overflow-x: auto;
-      padding-bottom: 2px;
+      display: flex; gap: 6px; border-bottom: 1px solid var(--line);
+      margin-bottom: 18px; overflow-x: auto; padding-bottom: 2px;
     }
     .nav-tab {
-      border: none;
-      background: transparent;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-3);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      transition: color .15s;
+      border: none; background: transparent; padding: 10px 15px;
+      font-size: 14px; font-weight: 700; color: var(--ink-3);
+      cursor: pointer; border-bottom: 2.5px solid transparent; white-space: nowrap;
     }
     .nav-tab:hover { color: var(--ink); }
     .nav-tab.active { color: var(--ink); border-bottom-color: #0f172a; }
@@ -177,75 +146,64 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* 筛选工具栏 */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
+    /* 四层分区块 */
+    .layer {
+      margin-bottom: 22px;
     }
+    .layer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .layer-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .layer-num {
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .layer-num.l1 { background: var(--red-soft); color: var(--red); }
+    .layer-num.l2 { background: var(--amber-soft); color: var(--amber); }
+    .layer-num.l3 { background: var(--slate-soft); color: var(--slate); }
+    .layer-num.l4 { background: #e0e7ff; color: #3730a3; }
+    .layer-title { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .layer-desc { font-size: 12.5px; color: var(--ink-3); }
+
+    .calm-box {
+      background: var(--green-soft); border: 1px solid #a7f3d0;
+      border-radius: 12px; padding: 13px 16px;
+      color: #065f46; font-size: 13.5px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* 筛选条 */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink-2);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .chip.active {
-      background: #0f172a;
-      color: #fff;
-      border-color: #0f172a;
-    }
+    .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .search-box {
-      padding: 7px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--surface);
-      font-size: 13px;
-      min-width: 220px;
-      outline: none;
+      padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); font-size: 12.5px; min-width: 200px; outline: none;
     }
     .search-box:focus { border-color: #0f172a; }
 
-    /* 行动卡片列表 */
-    .feed { display: grid; gap: 12px; }
+    /* 卡片 */
+    .feed { display: grid; gap: 10px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid #cbd5e1;
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--line);
+      border-left: 4px solid #cbd5e1; border-radius: var(--radius);
+      padding: 14px 16px; box-shadow: var(--shadow);
     }
-    .card.level-red { border-left-color: var(--red); }
-    .card.level-yellow { border-left-color: var(--amber); }
-    .card.level-green { border-left-color: var(--blue); }
-    .card.level-folded { opacity: .65; border-left-color: #9ca3af; }
-    .card.state-read { opacity: .72; }
+    .card.level-urgent { border-left-color: var(--red); }
+    .card.level-notice { border-left-color: var(--amber); }
+    .card.level-reference { border-left-color: #94a3b8; background: #fbfbfa; padding: 11px 15px; box-shadow: none; }
+    .card.state-read { opacity: .68; }
     .card.state-star { box-shadow: 0 0 0 1.5px #d97706, var(--shadow); }
 
-    .card-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-      font-size: 12px;
-    }
+    .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 12px; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
     }
     .badge.red { background: var(--red-soft); color: var(--red); }
     .badge.amber { background: var(--amber-soft); color: var(--amber); }
@@ -253,145 +211,100 @@
     .badge.blue { background: var(--blue-soft); color: var(--blue); }
     .badge.gray { background: var(--surface-soft); color: var(--ink-2); }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.4;
-      margin: 0 0 8px;
-      display: block;
-    }
+    .card-title { font-size: 15.5px; font-weight: 700; line-height: 1.4; margin: 0 0 6px; display: block; }
     .card-title:hover { color: var(--blue); text-decoration: underline; }
+    .card.level-reference .card-title { font-size: 14.5px; margin-bottom: 4px; }
 
     .elig-bar {
-      font-size: 12.5px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      font-size: 12px; padding: 5px 10px; border-radius: 8px; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
     .elig-bar.eligible { background: var(--green-soft); color: #065f46; }
     .elig-bar.excluded { background: var(--red-soft); color: #991b1b; }
     .elig-bar.check { background: var(--surface-soft); color: var(--ink-2); }
 
-    .card-summary { font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; }
+    .card-summary { font-size: 13px; color: var(--ink-2); margin: 0 0 8px; }
 
     .chem-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin: 8px 0 10px;
-      overflow-x: auto;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 10px 12px; margin: 8px 0; overflow-x: auto;
     }
     .chem-box-title { font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
     table.mini { width: 100%; border-collapse: collapse; font-size: 12px; }
-    table.mini th, table.mini td { border: 1px solid #e2e8f0; padding: 5px 8px; text-align: left; }
+    table.mini th, table.mini td { border: 1px solid #e2e8f0; padding: 4px 7px; text-align: left; }
     table.mini th { background: #f1f5f9; font-weight: 600; }
 
     .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-      font-size: 12px;
-      color: var(--ink-3);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; padding-top: 7px;
+      border-top: 1px dashed var(--line); font-size: 12px; color: var(--ink-3);
     }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn-xs {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink-2);
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 12px;
-      cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+      border-radius: 8px; padding: 3px 9px; font-size: 12px; cursor: pointer; font-weight: 500;
     }
     .btn-xs:hover { border-color: #0f172a; color: var(--ink); }
     .btn-xs.on { background: #0f172a; color: #fff; border-color: #0f172a; }
     .btn-link {
-      background: #0f172a;
-      color: #fff;
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 600;
+      background: #0f172a; color: #fff; border-radius: 8px;
+      padding: 3px 10px; font-size: 12px; font-weight: 600;
     }
 
-    /* 选岗参谋库 */
-    .strategy-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+    /* 长期原则 4 宫格 */
+    .principles-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
     }
+    .principle-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow);
+    }
+    .principle-card h4 { margin: 6px 0 6px; font-size: 14.5px; }
+    .principle-card p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+
+    /* 选岗参谋 */
+    .correction-banner {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706;
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 14px;
+      font-size: 13px; color: #92400e;
+    }
+    .strategy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
     .strategy-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
     }
-    .strategy-card h3 { margin: 6px 0 6px; font-size: 16px; }
+    .strategy-card h3 { margin: 6px 0; font-size: 15.5px; }
     .strategy-kv { font-size: 12.5px; color: var(--ink-2); margin: 4px 0; }
+
     .data-table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow);
     }
     table.full { width: 100%; border-collapse: collapse; font-size: 13px; }
     table.full th {
-      background: var(--surface-soft);
-      color: var(--ink-2);
-      font-weight: 600;
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--line);
-      white-space: nowrap;
+      background: var(--surface-soft); color: var(--ink-2); font-weight: 700;
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
     }
-    table.full td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
+    table.full td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     table.full tr:last-child td { border-bottom: none; }
 
-    /* 时间轴 */
     .timeline { display: grid; gap: 10px; }
     .tl-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
 
     .empty {
-      text-align: center;
-      padding: 42px 20px;
-      color: var(--ink-3);
-      background: var(--surface);
-      border: 1px dashed var(--line);
-      border-radius: var(--radius);
+      text-align: center; padding: 26px 18px; color: var(--ink-3);
+      background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; font-size: 13px;
     }
 
-    @media (max-width: 820px) {
-      .milestone-strip, .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .strategy-grid { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .phase-banner { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .principles-grid, .strategy-grid { grid-template-columns: 1fr; }
       .search-box { width: 100%; min-width: 0; }
       .wrap { padding: 14px 14px 56px; }
-      .topbar-inner { padding: 10px 14px; }
       .profile-pill { display: none; }
     }
   </style>
@@ -403,123 +316,142 @@
         <div class="brand-mark">化学</div>
         <div>
           <div class="brand-title">合肥高中化学考编雷达</div>
-          <div class="brand-sub" id="updatedAt">每日自动巡检 · 官网 + 公众号双保险</div>
+          <div class="brand-sub" id="updatedAt">每日自动巡检 · 12区县教体局 + 免Docker公众号同源</div>
         </div>
       </div>
       <div class="profile-pill">
-        <span class="dot ok"></span>
-        应用化学(070302) · 物理化学硕士 · 高中化学教资
+        <span class="dot"></span>
+        安农大应用化学(070302) · 安大物理化学硕士 · 高中化学教资
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- 2027 备考里程碑倒计时 -->
-    <section class="milestone-strip" id="milestoneStrip"></section>
+    <!-- 阶段指挥条 + 预计里程碑 -->
+    <section class="phase-banner">
+      <div>
+        <div class="phase-tag" id="phaseTag">当前备考阶段</div>
+        <div class="phase-title" id="phaseName">-</div>
+        <div class="phase-action" id="phaseAction">-</div>
+      </div>
+      <div class="ms-mini-grid" id="milestoneMini"></div>
+    </section>
 
-    <!-- 四格核心指标 -->
+    <!-- 四格 KPI -->
     <section class="kpi-grid">
-      <div class="kpi red" onclick="quickFilter('red')">
-        <div class="kpi-label">🔴 近期紧急重点（45天内）</div>
-        <div class="kpi-val" id="kpiRed">0</div>
-        <div class="kpi-hint">最新合肥新任教师公告、复审、面试、省大纲</div>
+      <div class="kpi red" onclick="scrollToLayer('layer-urgent')">
+        <div class="kpi-label">🚨 眼下紧急要办</div>
+        <div class="kpi-val" id="kpiUrgent">0</div>
+        <div class="kpi-hint">新出合肥化学/正式编公告、大纲、复审面试</div>
       </div>
-      <div class="kpi amber" onclick="quickFilter('yellow')">
-        <div class="kpi-label">🟡 近期关注动态（45天内）</div>
-        <div class="kpi-val" id="kpiYellow">0</div>
-        <div class="kpi-hint">近期政策风向、事业单位 D 类、含化学编外</div>
+      <div class="kpi amber" onclick="scrollToLayer('layer-notice')">
+        <div class="kpi-label">📢 重点通知与公告</div>
+        <div class="kpi-val" id="kpiNotice">0</div>
+        <div class="kpi-hint">近45天教师编招考政策、编外/校聘通知</div>
       </div>
-      <div class="kpi green" onclick="quickFilter('chem')">
-        <div class="kpi-label">🧪 近期命中化学</div>
-        <div class="kpi-val" id="kpiChem">0</div>
-        <div class="kpi-hint">近 45 天含化学学科或附件岗位表</div>
+      <div class="kpi blue" onclick="scrollToLayer('layer-ref')">
+        <div class="kpi-label">📊 仅供参考动态</div>
+        <div class="kpi-val" id="kpiRef">0</div>
+        <div class="kpi-hint">拟聘公示、补检体检、报名人数（无需操作）</div>
       </div>
       <div class="kpi" onclick="switchTab('health')">
         <div class="kpi-label">📡 今日信源健康</div>
         <div class="kpi-val" id="kpiHealth">-</div>
-        <div class="kpi-hint" id="kpiHealthHint">点击查看各官网与公众号抓取明细</div>
+        <div class="kpi-hint" id="kpiHealthHint">12区县教体局 + 5大公众号同源网站</div>
       </div>
     </section>
 
     <!-- 主导航 -->
     <nav class="nav-tabs">
-      <button class="nav-tab active" data-tab="radar" onclick="switchTab('radar')">🎯 教师编雷达（首页）</button>
+      <button class="nav-tab active" data-tab="radar" onclick="switchTab('radar')">🎯 考编作战台（首页）</button>
+      <button class="nav-tab" data-tab="advisor" onclick="switchTab('advisor')">🧭 选岗参谋库（2026官方核准）</button>
       <button class="nav-tab" data-tab="calendar" onclick="switchTab('calendar')">📅 关键节点日历</button>
-      <button class="nav-tab" data-tab="advisor" onclick="switchTab('advisor')">🧭 选岗参谋库</button>
-      <button class="nav-tab" data-tab="others" onclick="switchTab('others')">🗂 其他招考参考</button>
-      <button class="nav-tab" data-tab="health" onclick="switchTab('health')">📡 信源与公众号监控</button>
+      <button class="nav-tab" data-tab="others" onclick="switchTab('others')">🗂 往期教师公告 & 其他招考</button>
+      <button class="nav-tab" data-tab="health" onclick="switchTab('health')">📡 信源与免Docker公众号</button>
     </nav>
 
-    <!-- Panel 1: 今日行动雷达（100% 聚焦合肥教师编·化学） -->
+    <!-- Panel 1: 四层重点突出作战台 -->
     <section id="panel-radar" class="panel active">
-      <div class="toolbar">
-        <div class="chips" id="filterChips">
-          <button class="chip active" data-f="all">🔥 近期教师编动态</button>
-          <button class="chip" data-f="red">🔴 近期紧急</button>
-          <button class="chip" data-f="chem">🧪 含化学</button>
-          <button class="chip" data-f="comfort">⭐⭐⭐ 舒适首选</button>
-          <button class="chip" data-f="formal">正式编制</button>
-          <button class="chip" data-f="contract">编外/民办</button>
-          <button class="chip" data-f="star">⭐ 我的重点盯</button>
-          <button class="chip" data-f="history">📦 往期教师公告</button>
-          <button class="chip" data-f="folded">已折叠/排雷</button>
+      <!-- 第一层：眼下紧急要办 -->
+      <section class="layer" id="layer-urgent">
+        <div class="layer-head">
+          <div class="layer-title-wrap">
+            <span class="layer-num l1">第一层 · 紧急</span>
+            <span class="layer-title">🚨 眼下紧急要办</span>
+            <span class="layer-desc">正在报名 / 7天内截止 / 新出合肥正式编化学岗 / 省统考大纲</span>
+          </div>
         </div>
-        <input class="search-box" id="searchInput" type="search" placeholder="搜索学校、区县、化学..." />
-      </div>
-      <div class="feed" id="feedList"></div>
+        <div class="feed" id="urgentList"></div>
+      </section>
 
-      <!-- 首页常驻：当前备考阶段 + 2027 舒适选岗核心目标速览 -->
-      <section style="margin-top:22px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-          <div style="font-size:15px;font-weight:700;">🎯 核心目标锚点：2027 合肥高中化学「一保一冲一备」选岗速览</div>
-          <button class="btn-xs" onclick="switchTab('advisor')">查看全部 70 个化学岗 & 进面线 →</button>
+      <!-- 第二层：重点关注 · 通知与公告 -->
+      <section class="layer" id="layer-notice">
+        <div class="layer-head">
+          <div class="layer-title-wrap">
+            <span class="layer-num l2">第二层 · 重点</span>
+            <span class="layer-title">📢 重点关注 · 最新通知与公告</span>
+            <span class="layer-desc">近45天合肥/安徽教师招考政策、新通知、编外/校聘机会</span>
+          </div>
+          <input class="search-box" id="noticeSearch" type="search" placeholder="筛选通知关键词..." />
         </div>
-        <div class="strategy-grid" id="homeFocusCards"></div>
+        <div class="feed" id="noticeList"></div>
+      </section>
+
+      <!-- 第三层：仅供参考 · 录取/公示/报名动态 -->
+      <section class="layer" id="layer-ref">
+        <div class="layer-head">
+          <div class="layer-title-wrap">
+            <span class="layer-num l3">第三层 · 仅供参考</span>
+            <span class="layer-title">📊 仅供参考 · 录取 / 公示 / 补检 / 报名动态</span>
+            <span class="layer-desc">仅用于看考情趋势与上一轮收尾进度，无需立即操作</span>
+          </div>
+        </div>
+        <div class="feed" id="refList"></div>
+      </section>
+
+      <!-- 第四层：长期原则与选岗铁律 -->
+      <section class="layer" id="layer-principles">
+        <div class="layer-head">
+          <div class="layer-title-wrap">
+            <span class="layer-num l4">第四层 · 长期原则</span>
+            <span class="layer-title">🧭 长期持续原则与选岗红线</span>
+            <span class="layer-desc">已按 2026 官方岗位表 PDF 原件逐条核准</span>
+          </div>
+          <button class="btn-xs" onclick="switchTab('advisor')">打开完整 2026 官方核准岗位表 →</button>
+        </div>
+        <div class="principles-grid" id="principlesGrid"></div>
       </section>
     </section>
 
-    <!-- Panel 4 (新增): 其他招考参考（国企/非教师事业编等彻底隔离出首页） -->
-    <section id="panel-others" class="panel">
-      <div class="card" style="border-left-color:var(--ink-3);margin-bottom:12px;padding:12px 16px;">
-        <div style="font-size:13px;color:var(--ink-2);">本板块收纳抓取到的<strong>非教师类综合招考</strong>（如合肥市直/区县普通事业单位、国企、高校行政等），已与首页「合肥教师编·化学」主线彻底隔离，按需翻阅即可。</div>
-      </div>
-      <div class="feed" id="othersList"></div>
-    </section>
-
-    <!-- Panel 2: 关键节点日历 -->
-    <section id="panel-calendar" class="panel">
-      <div class="timeline" id="calendarList"></div>
-    </section>
-
-    <!-- Panel 3: 选岗参谋 -->
+    <!-- Panel 2: 2026官方核准选岗参谋库 -->
     <section id="panel-advisor" class="panel">
-      <div style="margin-bottom:14px;">
-        <div class="badge green" style="margin-bottom:6px;">舒适型选岗策略</div>
-        <div style="font-size:15px;font-weight:700;" id="strategySummary"></div>
+      <div class="correction-banner" id="correctionBanner"></div>
+      <div style="margin-bottom:12px;">
+        <div style="font-size:15px;font-weight:800;" id="strategySummary"></div>
       </div>
       <div class="strategy-grid" id="strategyCards"></div>
 
-      <div class="toolbar" style="margin-top:6px;">
+      <div class="toolbar">
         <div class="chips" id="advisorChips">
-          <button class="chip active" data-af="all">全部 2026 高中化学岗（约70人）</button>
-          <button class="chip" data-af="tier1">⭐⭐⭐ 保底首选</button>
+          <button class="chip active" data-af="all">全部 2026 官方核准化学岗</button>
+          <button class="chip" data-af="tier1">⭐⭐⭐ 保底首选 / 编内实验员</button>
           <button class="chip" data-af="tier2">⭐⭐ 舒适市直</button>
-          <button class="chip" data-af="tier3">⭐ 县域兜底</button>
-          <button class="chip" data-af="warning">⚠️ 高压慎选</button>
-          <button class="chip" data-af="excluded">❌ 专业排雷</button>
+          <button class="chip" data-af="tier3">⭐ 县域备选 / 热门慎盯</button>
+          <button class="chip" data-af="warning">⚠️ 高压名校</button>
+          <button class="chip" data-af="excluded">❌ 官方排雷(仅限070301)</button>
         </div>
       </div>
       <div class="data-table-wrap">
         <table class="full">
           <thead>
             <tr>
+              <th>岗位代码</th>
               <th>区县</th>
-              <th>学校 / 批次</th>
+              <th>学校与学科</th>
               <th>2026招录</th>
-              <th>学历与专业要求</th>
-              <th>2026报录比</th>
-              <th>2025进面线</th>
-              <th>适配与建议</th>
+              <th>学历与专业原表要求</th>
+              <th>报录比 / 2025进面</th>
+              <th>核准结论与建议</th>
             </tr>
           </thead>
           <tbody id="advisorTableBody"></tbody>
@@ -527,14 +459,38 @@
       </div>
 
       <div class="card" style="margin-top:16px;border-left-color:#0f172a;">
-        <div style="font-weight:700;margin-bottom:6px;">笔试与面试计分速查</div>
+        <div style="font-weight:800;margin-bottom:6px;">笔试与面试计分速查</div>
         <div id="examFormulaBox" style="font-size:13px;color:var(--ink-2);display:grid;gap:4px;"></div>
       </div>
     </section>
 
-    <!-- Panel 4: 信源与公众号监控 -->
+    <!-- Panel 3: 关键节点日历 -->
+    <section id="panel-calendar" class="panel">
+      <div class="timeline" id="calendarList"></div>
+    </section>
+
+    <!-- Panel 4: 往期教师公告 & 其他非教师招考 -->
+    <section id="panel-others" class="panel">
+      <div class="toolbar">
+        <div class="chips" id="otherChips">
+          <button class="chip active" data-of="history">📦 往期教师公告（45天前 / 含2026统考）</button>
+          <button class="chip" data-of="other">🏢 非教师类综合招考（普通事业编/国企）</button>
+          <button class="chip" data-of="folded">🙈 已自动过滤/排雷/非目标教资</button>
+        </div>
+      </div>
+      <div class="feed" id="othersList"></div>
+    </section>
+
+    <!-- Panel 5: 信源与免 Docker 公众号监控 -->
     <section id="panel-health" class="panel">
-      <div class="data-table-wrap" style="margin-bottom:16px;">
+      <div class="card" style="border-left-color:var(--green);margin-bottom:14px;">
+        <div style="font-weight:800;margin-bottom:6px;">免 Docker 微信公众号覆盖架构（零运维、无需装 Docker）</div>
+        <div style="font-size:13px;color:var(--ink-2);margin-bottom:10px;">
+          核心公众号均已通过<strong>官方教体局源头直抓 + 5大公众号同源官网直抓（本地宝/华图/中公/师出/安徽教师招考网）</strong>实现稳定覆盖；平时微信刷到任何零散好文，也可复制链接运行 <code>python3 src/add_wechat_url.py "链接"</code> 一键入库排雷。
+        </div>
+        <div id="wechatAccountTable"></div>
+      </div>
+      <div class="data-table-wrap">
         <table class="full">
           <thead>
             <tr>
@@ -548,10 +504,6 @@
           <tbody id="healthTableBody"></tbody>
         </table>
       </div>
-      <div class="card" style="border-left-color:var(--green);">
-        <div style="font-weight:700;margin-bottom:8px;">已配置的 10 个核心微信公众号（WeWe-RSS 精准盯号 + opencli 兜底）</div>
-        <div id="wechatAccountChips" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
-      </div>
     </section>
   </main>
 
@@ -559,90 +511,32 @@
     window.__RADAR_DATA__ = __INLINE_DATA_PLACEHOLDER__;
   </script>
   <script>
-    const DATA = window.__RADAR_DATA__ || { items: [], health: [], milestones: [], historical: {}, wechat_accounts: [] };
-    const LS_KEY = "hf_chem_radar_user_state_v1";
+    const DATA = window.__RADAR_DATA__ || { items: [], health: [], milestones: [], historical: {}, long_term_principles: [], current_phase: {}, wechat_accounts: [] };
+    const LS_KEY = "hf_chem_radar_state_v2";
     let userState = {};
     try { userState = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch {}
 
-    let activeFilter = "all";
-    let searchQuery = "";
     let advisorFilter = "all";
+    let otherFilter = "history";
+    let noticeQuery = "";
 
-    function saveState() {
-      try { localStorage.setItem(LS_KEY, JSON.stringify(userState)); } catch {}
-    }
-
+    function saveState() { try { localStorage.setItem(LS_KEY, JSON.stringify(userState)); } catch {} }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
     function daysUntil(dateStr) {
       if (!dateStr) return null;
       const t = new Date(dateStr + "T00:00:00");
-      const now = new Date();
-      now.setHours(0, 0, 0, 0);
+      const now = new Date(); now.setHours(0,0,0,0);
       return Math.round((t - now) / 86400000);
     }
 
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
-    function renderHeaderAndKpis() {
-      document.getElementById("updatedAt").textContent =
-        `最近巡检：${DATA.generated_at || "-"} · 模式：${DATA.mode === "sprint" ? "🔥 报名冲刺模式" : "每日巡检模式"}`;
-
-      const msHtml = (DATA.milestones || []).map(m => {
-        const d = daysUntil(m.target_date);
-        const dTxt = d === null ? "-" : (d >= 0 ? `${d}` : `已过${Math.abs(d)}`);
-        return `
-          <div class="milestone-card" title="${esc(m.desc)}">
-            <div>
-              <div class="milestone-name">${esc(m.name)}</div>
-              <div class="milestone-date">${esc(m.target_date)}</div>
-            </div>
-            <div class="milestone-days">
-              <strong>${dTxt}</strong>
-              <span>${d !== null && d >= 0 ? "天后" : "天"}</span>
-            </div>
-          </div>`;
-      }).join("");
-      document.getElementById("milestoneStrip").innerHTML = msHtml;
-
-      const items = DATA.items || [];
-      const activeItems = items.filter(i => !["folded", "history", "other"].includes(i.level));
-      const red = activeItems.filter(i => i.level === "red").length;
-      const yellow = activeItems.filter(i => i.level === "yellow").length;
-      const chem = activeItems.filter(i => i.chem_count > 0 || (i.title + i.summary).includes("化学")).length;
-      const health = DATA.health || [];
-      const okCnt = health.filter(h => h.status === "ok").length;
-
-      document.getElementById("kpiRed").textContent = red;
-      document.getElementById("kpiYellow").textContent = yellow;
-      document.getElementById("kpiChem").textContent = chem;
-      document.getElementById("kpiHealth").textContent = `${okCnt}/${health.length}`;
-      const errCnt = health.filter(h => h.status === "error").length;
-      document.getElementById("kpiHealthHint").textContent =
-        errCnt > 0 ? `⚠️ ${errCnt} 个信源异常，点此检查` : "核心官网链路运行正常";
-    }
-
     function freshnessBadge(pubDate, level) {
-      if (level === "history") return '<span class="badge gray">📦 往期/已过期</span>';
+      if (level === "history") return `<span class="badge gray">📦 往期 · ${esc(pubDate || "历史")}</span>`;
       if (!pubDate) return '<span class="badge gray">日期未标注</span>';
       const age = -daysUntil(pubDate);
       if (age <= 0) return '<span class="badge red">🔥 今日新出</span>';
       if (age <= 3) return `<span class="badge red">🆕 ${age}天前</span>`;
       if (age <= 7) return `<span class="badge amber">近7天 · ${pubDate}</span>`;
-      if (age <= 30) return `<span class="badge blue">${pubDate}</span>`;
-      return `<span class="badge gray">${pubDate}</span>`;
-    }
-
-    function categoryLabel(c) {
-      return { formal: "正式编制", d_class: "事业编D类", contract: "编外/民办", policy: "政策/大纲", info: "参考资讯" }[c] || "资讯";
-    }
-
-    function levelBadge(lv) {
-      if (lv === "red") return '<span class="badge red">🔴 紧急重点</span>';
-      if (lv === "yellow") return '<span class="badge amber">🟡 重点关注</span>';
-      if (lv === "history") return '<span class="badge gray">📦 往期历史</span>';
-      if (lv === "folded") return '<span class="badge gray">已折叠/排雷</span>';
-      return '<span class="badge blue">🟢 近期参考</span>';
+      return `<span class="badge blue">${pubDate}</span>`;
     }
 
     function comfortBadge(it) {
@@ -653,139 +547,144 @@
       return "";
     }
 
-    function renderFeed() {
-      const items = DATA.items || [];
-      const q = searchQuery.trim().toLowerCase();
+    function renderTop() {
+      document.getElementById("updatedAt").textContent =
+        `最近巡检：${DATA.generated_at || "-"} · 模式：${DATA.mode === "sprint" ? "🔥 报名冲刺" : "每日巡检"}`;
 
-      const filtered = items.filter(it => {
-        const st = userState[it.dedup_key] || {};
-        if (activeFilter === "history") {
-          if (it.level !== "history") return false;
-        } else if (activeFilter === "folded") {
-          if (!(it.level === "folded" || st.ignored)) return false;
-        } else {
-          if (["folded", "history", "other"].includes(it.level) || st.ignored) return false;
-          if (activeFilter === "red" && it.level !== "red") return false;
-          if (activeFilter === "yellow" && it.level !== "yellow") return false;
-          if (activeFilter === "chem" && !(it.chem_count > 0 || (it.title + it.summary).includes("化学"))) return false;
-          if (activeFilter === "comfort" && !["tier1", "tier2"].includes(it.comfort_tier)) return false;
-          if (["formal", "d_class", "contract"].includes(activeFilter) && it.category !== activeFilter) return false;
-          if (activeFilter === "star" && !st.starred) return false;
-        }
-        if (q) {
-          const hay = `${it.title} ${it.region} ${it.source_name} ${it.summary}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+      const ph = DATA.current_phase || {};
+      document.getElementById("phaseName").textContent = ph.name || "常规备考期";
+      document.getElementById("phaseAction").textContent = ph.action || "";
 
-      const el = document.getElementById("feedList");
-      const activeRed = items.filter(i => i.level === "red").length;
-      const calmBanner = (activeFilter === "all" && activeRed === 0)
-        ? `<div class="card" style="border-left-color:var(--green);background:var(--green-soft);padding:12px 16px;">
-             <div style="font-size:13.5px;color:#065f46;font-weight:600;">✅ 近 45 天暂无新的合肥正式编化学紧急公告（当前处于 2027 备考期，往期旧公告已自动归入「📦 往期历史」）</div>
-           </div>`
-        : "";
-
-      if (!filtered.length) {
-        el.innerHTML = calmBanner + `<div class="empty">当前筛选条件下暂无最新条目。可点击「📦 往期历史」回看去年公告，或查看「2026-2027 选岗参谋」。</div>`;
-        return;
-      }
-
-      el.innerHTML = calmBanner + filtered.map(it => {
-        const st = userState[it.dedup_key] || {};
-        const dLeft = it.deadline ? daysUntil(it.deadline) : null;
-        const ddlBadge = it.deadline
-          ? `<span class="badge red">⏰ ${esc(it.deadline_label)} ${esc(it.deadline)}${dLeft !== null && dLeft >= 0 ? `（剩${dLeft}天）` : ""}</span>`
-          : "";
-        const eligIcon = it.eligibility === "eligible" ? "✅" : (it.eligibility === "excluded" ? "❌" : "🔍");
-
-        let chemHtml = "";
-        if (it.chem_positions && it.chem_positions.length) {
-          const cols = Object.keys(it.chem_positions[0]).filter(k => !k.startsWith("_")).slice(0, 6);
-          chemHtml = `
-            <div class="chem-box">
-              <div class="chem-box-title">🧪 附件自动抽出化学岗位（${it.chem_positions.length} 条）</div>
-              <table class="mini">
-                <thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
-                <tbody>
-                  ${it.chem_positions.slice(0, 8).map(r => `<tr>${cols.map(c => `<td>${esc(r[c] || "")}</td>`).join("")}</tr>`).join("")}
-                </tbody>
-              </table>
-            </div>`;
-        }
-
+      document.getElementById("milestoneMini").innerHTML = (DATA.milestones || []).map(m => {
+        const d = daysUntil(m.target_date);
         return `
-          <article class="card level-${esc(it.level)} ${st.read ? "state-read" : ""} ${st.starred ? "state-star" : ""}">
-            <div class="card-meta">
-              ${freshnessBadge(it.published_at, it.level)}
-              ${levelBadge(it.level)}
-              <span class="badge gray">${esc(it.region)}</span>
-              <span class="badge gray">${categoryLabel(it.category)}</span>
-              ${comfortBadge(it)}
-              ${ddlBadge}
-            </div>
-            <a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-            <div class="elig-bar ${esc(it.eligibility)}">
-              <span>${eligIcon} ${esc(it.eligibility_reason)}</span>
-              ${it.comfort_note ? `<span style="opacity:.85;">${esc(it.comfort_note)}</span>` : ""}
-            </div>
-            <p class="card-summary">${esc(it.summary)}</p>
-            ${chemHtml}
-            <div class="card-foot">
-              <div>来源：<strong>${esc(it.source_name)}</strong> · ${esc(it.published_at || "近期")}</div>
-              <div class="actions">
-                <button class="btn-xs ${st.starred ? "on" : ""}" onclick="toggleState('${esc(it.dedup_key)}','starred')">⭐ 重点盯</button>
-                <button class="btn-xs ${st.read ? "on" : ""}" onclick="toggleState('${esc(it.dedup_key)}','read')">✓ 已看</button>
-                <button class="btn-xs ${st.ignored ? "on" : ""}" onclick="toggleState('${esc(it.dedup_key)}','ignored')">忽略</button>
-                <a class="btn-link" href="${esc(it.url)}" target="_blank" rel="noopener">看原文 →</a>
-              </div>
-            </div>
-          </article>`;
-      }).join("");
-    }
-
-    function toggleState(key, field) {
-      userState[key] = userState[key] || {};
-      userState[key][field] = !userState[key][field];
-      saveState();
-      renderFeed();
-    }
-
-    function renderCalendar() {
-      const events = [];
-      (DATA.milestones || []).forEach(m => {
-        events.push({ date: m.target_date, label: "2027 备考里程碑", title: m.name, desc: m.desc, url: "" });
-      });
-      (DATA.items || []).filter(i => i.deadline && i.level !== "folded").forEach(i => {
-        events.push({ date: i.deadline, label: i.deadline_label || "截止", title: `[${i.region}] ${i.title}`, desc: i.summary, url: i.url });
-      });
-      events.sort((a, b) => a.date.localeCompare(b.date));
-
-      document.getElementById("calendarList").innerHTML = events.map(ev => {
-        const d = daysUntil(ev.date);
-        const badge = d === null ? "" : (d >= 0 ? `<span class="badge ${d <= 7 ? "red" : "blue"}">还剩 ${d} 天</span>` : `<span class="badge gray">已过 ${Math.abs(d)} 天</span>`);
-        return `
-          <div class="tl-item">
+          <div class="ms-mini" title="${esc(m.desc)}">
             <div>
-              <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">
-                <strong>${esc(ev.date)}</strong>
-                <span class="badge amber">${esc(ev.label)}</span>
-                ${badge}
-              </div>
-              <div style="font-weight:700;font-size:15px;">${ev.url ? `<a href="${esc(ev.url)}" target="_blank">${esc(ev.title)}</a>` : esc(ev.title)}</div>
-              <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px;">${esc(ev.desc)}</div>
+              <div class="ms-mini-name">${esc(m.name)}</div>
+              <div class="ms-mini-date">${esc(m.target_date)}</div>
+            </div>
+            <div class="ms-mini-days">
+              <strong>${d !== null && d >= 0 ? d : "-"}</strong>
+              <span>天后</span>
             </div>
           </div>`;
       }).join("");
+
+      const items = DATA.items || [];
+      const u = items.filter(i => i.level === "urgent").length;
+      const n = items.filter(i => i.level === "notice").length;
+      const r = items.filter(i => i.level === "reference").length;
+      const health = DATA.health || [];
+      const okCnt = health.filter(h => h.status === "ok").length;
+      const errCnt = health.filter(h => h.status === "error").length;
+
+      document.getElementById("kpiUrgent").textContent = u;
+      document.getElementById("kpiNotice").textContent = n;
+      document.getElementById("kpiRef").textContent = r;
+      document.getElementById("kpiHealth").textContent = `${okCnt}/${health.length}`;
+      document.getElementById("kpiHealthHint").textContent = errCnt > 0 ? `⚠️ ${errCnt} 个源异常，点此检查` : "全部核心区县与公众号同源正常";
+    }
+
+    function renderCardHtml(it, compact = false) {
+      const st = userState[it.dedup_key] || {};
+      const dLeft = it.deadline ? daysUntil(it.deadline) : null;
+      const ddlBadge = it.deadline
+        ? `<span class="badge red">⏰ ${esc(it.deadline_label)} ${esc(it.deadline)}${dLeft !== null && dLeft >= 0 ? `（剩${dLeft}天）` : ""}</span>`
+        : "";
+      const chemBadge = (it.chem_positions && it.chem_positions.length)
+        ? `<span class="badge green">🧪 附件抽出 ${it.chem_positions.length} 条化学岗</span>`
+        : (it.chem_count > 0 ? '<span class="badge green">🧪 涉及化学</span>' : "");
+
+      let chemHtml = "";
+      if (!compact && it.chem_positions && it.chem_positions.length) {
+        const cols = Object.keys(it.chem_positions[0]).filter(k => !k.startsWith("_")).slice(0, 6);
+        chemHtml = `
+          <div class="chem-box">
+            <div class="chem-box-title">🧪 附件自动抽出化学岗位（${it.chem_positions.length} 条）</div>
+            <table class="mini">
+              <thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+              <tbody>${it.chem_positions.slice(0, 8).map(r => `<tr>${cols.map(c => `<td>${esc(r[c] || "")}</td>`).join("")}</tr>`).join("")}</tbody>
+            </table>
+          </div>`;
+      }
+
+      const eligIcon = it.eligibility === "eligible" ? "✅" : (it.eligibility === "excluded" ? "❌" : "ℹ️");
+      return `
+        <article class="card level-${esc(it.level)} ${st.read ? "state-read" : ""} ${st.starred ? "state-star" : ""}">
+          <div class="card-meta">
+            ${freshnessBadge(it.published_at, it.level)}
+            <span class="badge gray">${esc(it.region)}</span>
+            ${chemBadge}
+            ${comfortBadge(it)}
+            ${ddlBadge}
+          </div>
+          <a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          ${!compact ? `<div class="elig-bar ${esc(it.eligibility)}"><span>${eligIcon} ${esc(it.eligibility_reason)}</span></div>` : ""}
+          <p class="card-summary">${esc(it.summary)}</p>
+          ${chemHtml}
+          <div class="card-foot">
+            <div>来源：<strong>${esc(it.source_name)}</strong>${it.published_at ? ` · ${esc(it.published_at)}` : ""}</div>
+            <div class="actions">
+              <button class="btn-xs ${st.starred ? "on" : ""}" onclick="toggleState('${esc(it.dedup_key)}','starred')">⭐ 重点盯</button>
+              <button class="btn-xs ${st.read ? "on" : ""}" onclick="toggleState('${esc(it.dedup_key)}','read')">✓ 已看</button>
+              <a class="btn-link" href="${esc(it.url)}" target="_blank" rel="noopener">看原文 →</a>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderHomeLayers() {
+      const items = DATA.items || [];
+
+      // 第 1 层：眼下紧急要办
+      const urgent = items.filter(i => i.level === "urgent");
+      const uEl = document.getElementById("urgentList");
+      if (!urgent.length) {
+        uEl.innerHTML = `
+          <div class="calm-box">
+            <span>✅ 今日无紧急待办（近 45 天暂无新发布的合肥化学正式编公告或即将截止事项），安心按阶段计划备考。</span>
+            <button class="btn-xs" onclick="switchTab('advisor')">看 2026 官方核准选岗库 →</button>
+          </div>`;
+      } else {
+        uEl.innerHTML = urgent.map(i => renderCardHtml(i, false)).join("");
+      }
+
+      // 第 2 层：重点关注 · 通知与公告
+      const q = noticeQuery.trim().toLowerCase();
+      const notices = items.filter(i => {
+        if (i.level !== "notice") return false;
+        if (!q) return true;
+        return `${i.title} ${i.region} ${i.source_name} ${i.summary}`.toLowerCase().includes(q);
+      });
+      document.getElementById("noticeList").innerHTML = notices.length
+        ? notices.map(i => renderCardHtml(i, false)).join("")
+        : `<div class="empty">近 45 天暂无新的合肥教师编重点通知/编外公告（已自动过滤非目标教资认定与非教师招聘）。</div>`;
+
+      // 第 3 层：仅供参考（录取/公示/补检/报名情况）
+      const refs = items.filter(i => i.level === "reference");
+      document.getElementById("refList").innerHTML = refs.length
+        ? refs.map(i => renderCardHtml(i, true)).join("")
+        : `<div class="empty">近 45 天暂无录取/公示/补检类参考动态。</div>`;
+
+      // 第 4 层：长期原则
+      const toneMap = { red: "red", green: "green", amber: "amber", blue: "blue" };
+      document.getElementById("principlesGrid").innerHTML = (DATA.long_term_principles || []).map(p => `
+        <div class="principle-card">
+          <span class="badge ${toneMap[p.tone] || "gray"}">${esc(p.tag)}</span>
+          <h4>${esc(p.title)}</h4>
+          <p>${esc(p.content)}</p>
+        </div>`).join("");
     }
 
     function renderAdvisor() {
       const hist = DATA.historical || {};
+      const meta = hist.meta || {};
       const st = hist.strategy || {};
+      document.getElementById("correctionBanner").innerHTML =
+        `<strong>📌 2026 官方岗位表 PDF 原件核准纠偏：</strong>${esc(meta.correction_note || "")}`;
       document.getElementById("strategySummary").textContent = st.summary || "";
 
-      const cardsHtml = (st.cards || []).map(c => `
+      document.getElementById("strategyCards").innerHTML = (st.cards || []).map(c => `
         <div class="strategy-card">
           <div class="badge ${c.stars === 3 ? "green" : (c.stars === 2 ? "blue" : "amber")}">${"⭐".repeat(c.stars)} ${esc(c.tier)}</div>
           <h3>${esc(c.target)}</h3>
@@ -795,27 +694,25 @@
           <div class="strategy-kv"><strong>优势：</strong>${esc(c.pros)}</div>
           <div class="strategy-kv" style="color:var(--amber);"><strong>注意：</strong>${esc(c.caution)}</div>
         </div>`).join("");
-      document.getElementById("strategyCards").innerHTML = cardsHtml;
-      const homeCards = document.getElementById("homeFocusCards");
-      if (homeCards) homeCards.innerHTML = cardsHtml;
 
       const rows = (hist.positions_2026 || []).filter(r => advisorFilter === "all" || r.comfort === advisorFilter);
       document.getElementById("advisorTableBody").innerHTML = rows.map(r => {
         const tag = !r.eligible
-          ? '<span class="badge red">❌ 不可报</span>'
-          : (r.comfort === "tier1" ? '<span class="badge green">⭐⭐⭐ 保底首选</span>'
+          ? '<span class="badge red">❌ 官方排雷不可报</span>'
+          : (r.comfort === "tier1" ? '<span class="badge green">⭐⭐⭐ 保底/实验员首选</span>'
             : r.comfort === "tier2" ? '<span class="badge blue">⭐⭐ 舒适市直</span>'
             : r.comfort === "warning" ? '<span class="badge red">⚠️ 高压名校</span>'
-            : '<span class="badge gray">⭐ 可报备选</span>');
+            : '<span class="badge amber">⭐ 备选/盯人数</span>');
+        const vBadge = r.verified ? '<span class="badge green" style="font-size:10.5px;">PDF原件核准</span>' : '<span class="badge gray" style="font-size:10.5px;">指南参考</span>';
         return `
           <tr>
+            <td><code>${esc(r.code || "—")}</code></td>
             <td><strong>${esc(r.region)}</strong></td>
-            <td>${esc(r.school)}</td>
+            <td><strong>${esc(r.school)}</strong><div style="font-size:12px;color:var(--ink-3);">${esc(r.stage || "高中化学")}</div></td>
             <td><strong>${esc(r.quota)}</strong> 人</td>
-            <td>${esc(r.degree)} · ${esc(r.major_req)}</td>
-            <td>${esc(r.ratio)}</td>
-            <td>${esc(r.score_2025)}</td>
-            <td>${tag}<div style="font-size:12px;color:var(--ink-3);margin-top:3px;">${esc(r.note)}</div></td>
+            <td style="font-size:12.5px;">${esc(r.degree)}<br/><span style="color:var(--ink-3);">${esc(r.major_req)}</span></td>
+            <td style="font-size:12.5px;">报录：${esc(r.ratio)}<br/>进面：${esc(r.score_2025)}</td>
+            <td>${tag} ${vBadge}<div style="font-size:12px;color:var(--ink-2);margin-top:4px;">${esc(r.note)}</div></td>
           </tr>`;
       }).join("");
 
@@ -827,7 +724,51 @@
         <div><strong>最终总成绩：</strong>${esc(ex.final_formula)}</div>`;
     }
 
+    function renderCalendar() {
+      const events = [];
+      (DATA.milestones || []).forEach(m => {
+        events.push({ date: m.target_date, label: m.estimated ? "预计时间节点" : "官方节点", title: m.name, desc: m.desc, url: "" });
+      });
+      (DATA.items || []).filter(i => i.deadline && ["urgent", "notice"].includes(i.level)).forEach(i => {
+        events.push({ date: i.deadline, label: i.deadline_label || "截止", title: `[${i.region}] ${i.title}`, desc: i.summary, url: i.url });
+      });
+      events.sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById("calendarList").innerHTML = events.map(ev => {
+        const d = daysUntil(ev.date);
+        const badge = d === null ? "" : (d >= 0 ? `<span class="badge ${d <= 7 ? "red" : "blue"}">还剩 ${d} 天</span>` : `<span class="badge gray">已过</span>`);
+        return `
+          <div class="tl-item">
+            <div>
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">
+                <strong>${esc(ev.date)}</strong>
+                <span class="badge amber">${esc(ev.label)}</span>
+                ${badge}
+              </div>
+              <div style="font-weight:700;font-size:14.5px;">${ev.url ? `<a href="${esc(ev.url)}" target="_blank">${esc(ev.title)}</a>` : esc(ev.title)}</div>
+              <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px;">${esc(ev.desc)}</div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderOthers() {
+      const list = (DATA.items || []).filter(i => i.level === otherFilter);
+      const el = document.getElementById("othersList");
+      if (!list.length) {
+        el.innerHTML = `<div class="empty">该分类下暂无条目。</div>`;
+        return;
+      }
+      el.innerHTML = list.slice(0, 60).map(it => renderCardHtml(it, true)).join("");
+    }
+
     function renderHealth() {
+      const accs = DATA.wechat_accounts || [];
+      document.getElementById("wechatAccountTable").innerHTML = `
+        <table class="mini">
+          <thead><tr><th>核心公众号</th><th>定位</th><th>免 Docker 实时覆盖路径</th></tr></thead>
+          <tbody>${accs.map(a => `<tr><td><strong>${esc(a.name)}</strong></td><td>${esc(a.category)}</td><td>${esc(a.sync_via || "")}</td></tr>`).join("")}</tbody>
+        </table>`;
+
       const health = DATA.health || [];
       document.getElementById("healthTableBody").innerHTML = health.map(h => {
         const badge = h.status === "ok"
@@ -842,10 +783,13 @@
             <td style="font-size:12.5px;color:var(--ink-2);">${esc(h.message)}</td>
           </tr>`;
       }).join("");
+    }
 
-      document.getElementById("wechatAccountChips").innerHTML = (DATA.wechat_accounts || []).map(a =>
-        `<span class="badge blue">${esc(a.name)} · ${esc(a.category)}</span>`
-      ).join("");
+    function toggleState(key, field) {
+      userState[key] = userState[key] || {};
+      userState[key][field] = !userState[key][field];
+      saveState();
+      renderHomeLayers();
     }
 
     function switchTab(name) {
@@ -853,59 +797,30 @@
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
     }
 
-    function quickFilter(f) {
+    function scrollToLayer(id) {
       switchTab("radar");
-      activeFilter = f;
-      document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c.dataset.f === f));
-      renderFeed();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    document.getElementById("filterChips").addEventListener("click", e => {
-      if (!e.target.classList.contains("chip")) return;
-      activeFilter = e.target.dataset.f;
-      document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c === e.target));
-      renderFeed();
-    });
-
+    document.getElementById("noticeSearch").addEventListener("input", e => { noticeQuery = e.target.value; renderHomeLayers(); });
     document.getElementById("advisorChips").addEventListener("click", e => {
       if (!e.target.classList.contains("chip")) return;
       advisorFilter = e.target.dataset.af;
       document.querySelectorAll("#advisorChips .chip").forEach(c => c.classList.toggle("active", c === e.target));
       renderAdvisor();
     });
-
-    document.getElementById("searchInput").addEventListener("input", e => {
-      searchQuery = e.target.value;
-      renderFeed();
+    document.getElementById("otherChips").addEventListener("click", e => {
+      if (!e.target.classList.contains("chip")) return;
+      otherFilter = e.target.dataset.of;
+      document.querySelectorAll("#otherChips .chip").forEach(c => c.classList.toggle("active", c === e.target));
+      renderOthers();
     });
 
-    function renderOthers() {
-      const others = (DATA.items || []).filter(i => i.level === "other");
-      const el = document.getElementById("othersList");
-      if (!el) return;
-      if (!others.length) {
-        el.innerHTML = `<div class="empty">近期暂无其他综合招考条目。</div>`;
-        return;
-      }
-      el.innerHTML = others.map(it => `
-        <article class="card">
-          <div class="card-meta">
-            ${freshnessBadge(it.published_at, "green")}
-            <span class="badge gray">${esc(it.region)}</span>
-            <span class="badge gray">其他综合招考</span>
-          </div>
-          <a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-          <div class="card-foot">
-            <div>来源：<strong>${esc(it.source_name)}</strong> · ${esc(it.published_at || "近期")}</div>
-            <a class="btn-link" href="${esc(it.url)}" target="_blank" rel="noopener">看原文 →</a>
-          </div>
-        </article>`).join("");
-    }
-
-    renderHeaderAndKpis();
-    renderFeed();
-    renderCalendar();
+    renderTop();
+    renderHomeLayers();
     renderAdvisor();
+    renderCalendar();
     renderOthers();
     renderHealth();
   </script>

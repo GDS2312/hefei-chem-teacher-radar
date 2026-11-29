@@ -1,72 +1,80 @@
 {
   "meta": {
-    "title": "合肥高中化学教师编历史考情参谋库（2025-2026）",
-    "source": "整理自《合肥教师考编信息指南（高中化学方向）》2026-08-18",
+    "title": "合肥高中化学教师编官方核准选岗参谋库（2026官方原表 PDF 核验版）",
+    "source": "2026年合肥市直属/肥西/肥东/长丰官方岗位表 PDF 原件自动解析 + 2025 进面线参考",
+    "verified_at": "2026-11-29",
     "chem_avg_ratio": "7.9:1",
     "all_avg_ratio": "26.09:1",
-    "eligible_total_2026": 70
+    "correction_note": "已按2026官方PDF原件纠偏：合肥三中、四中(本部/新港)、五中、七中(本部/学府)均仅认本科化学(070301)不认应用化学(070302)，已标红排雷；合肥九中实招8人(+高新筹1人)；新发现3个市直编内「高中化学实验员」舒适宝藏岗。"
   },
   "strategy": {
-    "summary": "舒适型最优策略：一保一冲一备（避开一中/一六八/八中/六中高压卷王校）",
+    "summary": "核准后舒适型最优策略：肥西保底 + 市直二梯队/编内实验员冲刺 + 肥东长丰巢湖兜底（彻底避开仅限070301排雷校与高压卷王校）",
     "cards": [
       {
         "tier": "保底首选",
         "stars": 3,
-        "target": "肥西县高中化学",
+        "target": "肥西县高中化学（代码 030612）",
         "quota_2026": 14,
-        "ratio_2026": "2.1:1",
+        "ratio_2026": "开考2:1 ｜ 2026实测报录2.1:1",
         "score_ref": "78+（友好）",
-        "salary": "年综合 10-12 万（公积金双边 3400 合肥最高）",
-        "commute": "距市区约 30-40 分钟（铭传高中在肥西上派）",
-        "pros": "招人最多、报录比最低、寒暑假最完整、请假最容易、硕士高配不限本科",
-        "caution": "有 5 年服务期"
+        "salary": "年综合 10-12 万（公积金双边约 3400）",
+        "commute": "距市区约 30-40 分钟（铭传高中 10 人在肥西上派）",
+        "pros": "2026官方原表确认招14人（常规13+定向1），研究生化学类(0703)不限本科，硕士高配、寒暑假最完整、请假友好",
+        "caution": "纳入编制管理，需签 5 年服务期"
       },
       {
         "tier": "冲刺舒适市直",
         "stars": 2,
-        "target": "合肥十中高中化学",
-        "quota_2026": 5,
-        "ratio_2026": "34:1（本科可报吸粉，硕士竞争压力略低）",
-        "score_ref": "2025 进面 82.30 - 91.20",
+        "target": "合肥九中(8+1) / 二中(2) / 实验高中筹(3) / 编内化学实验员(3)",
+        "quota_2026": 17,
+        "ratio_2026": "5:1 - 9:1（远低于十中 34:1）",
+        "score_ref": "二中 77.70 ｜ 九中 80.50",
         "salary": "市直最高档 12-15 万",
         "commute": "市区通勤方便",
-        "pros": "市直薪资高但非顶尖卷王校，压力适中、进面线比一中友好",
-        "caution": "本科可报导致总报名人数偏多，报名期紧盯实时数据"
+        "pros": "2026官方原表全部明确认应用化学(070302)！尤其 3 个市直编内「高中化学实验员」（一六八少荃湖/实验高中/八中枫林筹），同享编制寒暑假且无高考升学压力",
+        "caution": "三中/四中/五中/七中不认070302已排雷；十中虽认070302但本科可报导致报录34:1，仅作备选"
       },
       {
-        "tier": "备选兜底",
+        "tier": "县域备选兜底",
         "stars": 1,
-        "target": "肥东县 / 巢湖市 / 新建(筹)校区",
-        "quota_2026": 11,
-        "ratio_2026": "4:1 - 9:1",
-        "score_ref": "巢湖最低 77.10",
+        "target": "肥东县(3) / 长丰县(6) / 巢湖市(8)",
+        "quota_2026": 17,
+        "ratio_2026": "适中偏低",
+        "score_ref": "巢湖 2025 最低 77.10",
         "salary": "10-13 万",
-        "commute": "肥东距市区仅约 20km；巢湖约 50km",
-        "pros": "肥东通勤近、巢湖分数线全市最低、带(筹)字新校区竞争比仅 4-9:1",
-        "caution": "巢湖距离偏远，按通勤容忍度权衡"
+        "commute": "肥东最近(约20km) ｜ 长丰次之 ｜ 巢湖约50km",
+        "pros": "官方原表核准肥东(肥东一中2+城关1)、长丰(长丰一中4+下塘1+凤麟1)均明确认 070302/硕士不限；巢湖分数线全市最低",
+        "caution": "肥东有 5 年服务期；巢湖距离偏远需权衡通勤"
       }
     ]
   },
   "positions_2026": [
-    {"region": "肥西县", "school": "肥西县高中（铭传10/肥西中学2/三中1/农兴1）", "quota": 14, "degree": "硕士", "major_req": "不限本科（硕士化学类）", "ratio": "2.1:1", "score_2025": "—", "eligible": true, "comfort": "tier1", "note": "性价比之王，5年服务期"},
-    {"region": "市直", "school": "合肥十中", "quota": 5, "degree": "本科及以上", "major_req": "化学/应用化学", "ratio": "34:1", "score_2025": "82.30 - 91.20", "eligible": true, "comfort": "tier2", "note": "舒适市直首选，薪资高"},
-    {"region": "巢湖市", "school": "巢湖市属高中", "quota": 8, "degree": "本科及以上", "major_req": "不限本科（硕士）", "ratio": "偏低", "score_2025": "77.10 - 93.40", "eligible": true, "comfort": "tier3", "note": "进面线全市最低，压力小"},
-    {"region": "长丰县", "school": "长丰一中4 / 下塘1 / 凤麟1", "quota": 6, "degree": "本科及以上", "major_req": "化学/应用化学", "ratio": "适中", "score_2025": "—", "eligible": true, "comfort": "tier3", "note": "本科可报，分数线友好"},
-    {"region": "肥东县", "school": "肥东县属高中", "quota": 3, "degree": "本科及以上", "major_req": "不限本科（硕士）", "ratio": "适中", "score_2025": "—", "eligible": true, "comfort": "tier3", "note": "离市区最近约20km"},
-    {"region": "市直", "school": "合肥四中（本部）", "quota": 3, "degree": "本科及以上", "major_req": "化学/应用化学", "ratio": "30:1", "score_2025": "87.10 - 90.40", "eligible": true, "comfort": "tier2", "note": "本科可报故偏热"},
-    {"region": "市直", "school": "合肥五中", "quota": 3, "degree": "本科及以上", "major_req": "化学/应用化学", "ratio": "适中", "score_2025": "86.40 - 98.20", "eligible": true, "comfort": "tier2", "note": "市区老校，本科可报"},
-    {"region": "市直", "school": "合肥九中（含高新筹）", "quota": 9, "degree": "—", "major_req": "化学/应用化学", "ratio": "5:1 - 9:1", "score_2025": "80.50 - 93.70", "eligible": true, "comfort": "tier2", "note": "高新(筹)仅5:1，性价比高"},
-    {"region": "市直", "school": "合肥二中 / 三中 / 七中", "quota": 3, "degree": "硕士及以上", "major_req": "化学/应用化学", "ratio": "4:1 - 19:1", "score_2025": "77.70 - 85.40", "eligible": true, "comfort": "tier2", "note": "二中进面仅77.70"},
-    {"region": "市直", "school": "合肥实验高级中学（筹）", "quota": 1, "degree": "本科及以上", "major_req": "化学/应用化学", "ratio": "偏冷", "score_2025": "—", "eligible": true, "comfort": "tier1", "note": "新办筹建校"},
-    {"region": "市直", "school": "合肥一中（淝河/瑶海校区）", "quota": 11, "degree": "硕士及以上", "major_req": "化学/应用化学", "ratio": "10:1", "score_2025": "86.30 - 97.30", "eligible": true, "comfort": "warning", "note": "高压名校，高考竞赛压力大"},
-    {"region": "市直", "school": "合肥八中（运河/滨湖筹）", "quota": 7, "degree": "—", "major_req": "化学/应用化学", "ratio": "9:1 - 11:1", "score_2025": "80.40 - 97.00", "eligible": true, "comfort": "warning", "note": "名校管理严，补课较多"},
-    {"region": "市直", "school": "合肥六中（新桥/菱湖）", "quota": 10, "degree": "硕士及以上", "major_req": "化学/应用化学", "ratio": "4:1 - 8.5:1", "score_2025": "80.40 - 96.90", "eligible": true, "comfort": "warning", "note": "名校压力偏大"},
-    {"region": "市直", "school": "合肥一六八中学（含少荃湖/柏堰湖筹）", "quota": 6, "degree": "硕士及以上", "major_req": "化学/应用化学", "ratio": "5:1", "score_2025": "88.40 - 89.80", "eligible": true, "comfort": "warning", "note": "顶尖校分数线88+，家长高压"},
-    {"region": "市直", "school": "合肥四中新港校区", "quota": 1, "degree": "本科及以上", "major_req": "仅限化学(070301)", "ratio": "—", "score_2025": "—", "eligible": false, "comfort": "excluded", "note": "不认应用化学(070302)，唯一不可报"}
+    {"code": "030612", "region": "肥西县", "school": "肥西县属高中（铭传10/肥西中学2/三中1/农兴1）", "stage": "高中化学", "quota": 14, "degree": "硕士研究生及以上", "major_req": "研究生化学类(0703)不限本科", "ratio": "2.1:1", "score_2025": "78+（友好）", "eligible": true, "comfort": "tier1", "verified": true, "note": "官方PDF核准：性价比之王，5年服务期"},
+    {"code": "011806", "region": "市直", "school": "合肥市实验高级中学(筹)", "stage": "高中化学(实验员)", "quota": 1, "degree": "本科及以上", "major_req": "化学/应用化学(070302)/化学生物学", "ratio": "偏冷", "score_2025": "—", "eligible": true, "comfort": "tier1", "verified": true, "note": "官方PDF核准：编内实验员，负责化学/生物实验，无升学压力"},
+    {"code": "011606", "region": "市直", "school": "合肥一六八少荃湖中学(筹)", "stage": "高中化学(实验员)", "quota": 1, "degree": "本科及以上", "major_req": "化学/应用化学(070302)/化学生物学", "ratio": "偏冷", "score_2025": "—", "eligible": true, "comfort": "tier1", "verified": true, "note": "官方PDF核准：编内实验员，舒适度极高"},
+    {"code": "011906", "region": "市直", "school": "合肥市第八中学枫林校区(筹)", "stage": "高中化学(实验员)", "quota": 1, "degree": "本科及以上", "major_req": "化学/应用化学(070302)/化学生物学", "ratio": "偏冷", "score_2025": "—", "eligible": true, "comfort": "tier1", "verified": true, "note": "官方PDF核准：编内实验员，舒适度极高"},
+    {"code": "011805", "region": "市直", "school": "合肥市实验高级中学(筹)", "stage": "高中化学", "quota": 3, "degree": "硕士研究生及以上", "major_req": "硕士不限，本科化学/应用化学(070302)", "ratio": "偏冷", "score_2025": "—", "eligible": true, "comfort": "tier1", "verified": true, "note": "官方PDF核准：市直新办筹建校，招3人"},
+    {"code": "011205", "region": "市直", "school": "合肥市第九中学", "stage": "高中化学", "quota": 8, "degree": "硕士研究生及以上", "major_req": "硕士不限，本科化学/应用化学(070302)", "ratio": "9:1", "score_2025": "80.50 - 93.70", "eligible": true, "comfort": "tier2", "verified": true, "note": "官方PDF核准实招8人（旧指南少写5人），舒适市直主战场"},
+    {"code": "011305", "region": "市直", "school": "合肥市第九中学高新校区(筹)", "stage": "高中化学", "quota": 1, "degree": "硕士研究生及以上", "major_req": "硕士不限，本科化学/应用化学(070302)", "ratio": "5:1", "score_2025": "—", "eligible": true, "comfort": "tier2", "verified": true, "note": "官方PDF核准：筹建新校区仅5:1"},
+    {"code": "010205", "region": "市直", "school": "合肥市第二中学", "stage": "高中化学", "quota": 2, "degree": "硕士研究生及以上", "major_req": "硕士不限，本科化学/应用化学(070302)", "ratio": "适中", "score_2025": "77.70 - 88.60", "eligible": true, "comfort": "tier2", "verified": true, "note": "官方PDF核准实招2人，2025进面线仅77.70"},
+    {"code": "012004", "region": "市直", "school": "合肥市第三十五中学", "stage": "高中化学", "quota": 1, "degree": "本科及以上", "major_req": "化学/应用化学(070302)", "ratio": "偏冷", "score_2025": "—", "eligible": true, "comfort": "tier2", "verified": true, "note": "官方PDF核准：市直藏族中学/普通校"},
+    {"code": "011405", "region": "市直", "school": "合肥市第十中学", "stage": "高中化学", "quota": 5, "degree": "本科及以上", "major_req": "化学/应用化学(070302)", "ratio": "34:1（爆热）", "score_2025": "82.30 - 91.20", "eligible": true, "comfort": "tier3", "verified": true, "note": "官方PDF核准招5人；因本科可报导致报录比34:1，报名期盯人数慎报"},
+    {"code": "020105", "region": "肥东县", "school": "肥东县属高中（肥东一中2/城关中学1）", "stage": "高中化学", "quota": 3, "degree": "本科及以上", "major_req": "本科070301/070302；硕士专业不限", "ratio": "适中", "score_2025": "—", "eligible": true, "comfort": "tier3", "verified": true, "note": "官方PDF核准：离市区最近约20km，5年服务期"},
+    {"code": "040106", "region": "长丰县", "school": "长丰县属高中（长丰一中4/下塘1/凤麟1）", "stage": "高中化学", "quota": 6, "degree": "本科及以上", "major_req": "本科须化学/应用化学(070302)", "ratio": "适中", "score_2025": "—", "eligible": true, "comfort": "tier3", "verified": true, "note": "官方PDF核准：招6人，压力适中"},
+    {"code": "030624", "region": "肥西县", "school": "肥西县属初中（肥西外国语2/肥西二中1）", "stage": "初中化学", "quota": 3, "degree": "本科及以上", "major_req": "化学类(0703)", "ratio": "适中", "score_2025": "—", "eligible": true, "comfort": "tier3", "verified": true, "note": "官方PDF核准：高中教资可高证低报，5年服务期"},
+    {"code": "—", "region": "巢湖市", "school": "巢湖市属高中（参考2026指南）", "stage": "高中化学", "quota": 8, "degree": "本科及以上", "major_req": "不限本科（硕士可报）", "ratio": "偏低", "score_2025": "77.10 - 93.40", "eligible": true, "comfort": "tier3", "verified": false, "note": "2025进面线全市最低（77.10），距市区约50km"},
+    {"code": "010108", "region": "市直", "school": "合肥市第一中学(淝河校区)", "stage": "高中化学", "quota": 11, "degree": "硕士研究生及以上", "major_req": "硕士不限，本科化学/应用化学(070302)", "ratio": "10:1", "score_2025": "86.30 - 97.30", "eligible": true, "comfort": "warning", "verified": true, "note": "官方PDF核准：开考2:1，但顶尖名校高考竞赛高压、寒暑假短"},
+    {"code": "010705", "region": "市直", "school": "合肥市第六中学(新桥8 + 菱湖/百花井2)", "stage": "高中化学", "quota": 10, "degree": "硕士研究生及以上", "major_req": "硕士不限，本科化学/应用化学(070302)", "ratio": "4:1 - 8.5:1", "score_2025": "80.40 - 96.90", "eligible": true, "comfort": "warning", "verified": true, "note": "官方PDF核准共招10人；名校管理偏严"},
+    {"code": "011005", "region": "市直", "school": "合肥市第八中学(运河6 + 滨湖筹1 + 枫林筹2)", "stage": "高中化学", "quota": 9, "degree": "硕士研究生及以上", "major_req": "硕士不限，本科化学/应用化学(070302)", "ratio": "9:1 - 11:1", "score_2025": "80.40 - 97.00", "eligible": true, "comfort": "warning", "verified": true, "note": "官方PDF核准共招9人；名校管理严、补课较多"},
+    {"code": "011605", "region": "市直", "school": "合肥一六八中学(少荃湖筹4 + 柏堰湖筹1)", "stage": "高中化学", "quota": 5, "degree": "硕士研究生及以上", "major_req": "硕士不限，本科化学/应用化学(070302)", "ratio": "5:1", "score_2025": "88.40 - 89.80", "eligible": true, "comfort": "warning", "verified": true, "note": "官方PDF核准共招5人；顶尖校分数线88+、家长高压"},
+    {"code": "010304", "region": "市直", "school": "合肥市第三中学", "stage": "高中化学", "quota": 1, "degree": "本科及以上", "major_req": "仅限本科化学(070301)", "ratio": "—", "score_2025": "85.40", "eligible": false, "comfort": "excluded", "verified": true, "note": "【官方PDF纠偏排雷】不认应用化学(070302)，不可报"},
+    {"code": "010405", "region": "市直", "school": "合肥市第四中学(本部3 + 新港筹1)", "stage": "高中化学", "quota": 4, "degree": "本科及以上", "major_req": "仅限本科化学(070301)", "ratio": "30:1", "score_2025": "87.10", "eligible": false, "comfort": "excluded", "verified": true, "note": "【官方PDF纠偏排雷】本部与新港均仅限070301，不可报"},
+    {"code": "010604", "region": "市直", "school": "合肥市第五中学", "stage": "高中化学", "quota": 2, "degree": "硕士研究生及以上", "major_req": "仅限本科化学(070301)", "ratio": "—", "score_2025": "86.40", "eligible": false, "comfort": "excluded", "verified": true, "note": "【官方PDF纠偏排雷】不认应用化学(070302)，不可报"},
+    {"code": "010802", "region": "市直", "school": "合肥市第七中学(本部1 + 学府筹2)", "stage": "高中化学", "quota": 3, "degree": "硕士研究生及以上", "major_req": "仅限本科化学(070301)", "ratio": "—", "score_2025": "81.30", "eligible": false, "comfort": "excluded", "verified": true, "note": "【官方PDF纠偏排雷】本部与学府均仅限070301，不可报"}
   ],
   "exam_structure": {
     "written": "合成成绩 = 学科专业知识(120分)×60% + 教育综合知识(120分)×40%（合格线60）",
-    "chem_breakdown": "中学化学约55% + 大学化学约18.3%（物理化学硕士强项） + 课程与教学论约26.7%",
+    "chem_breakdown": "中学化学约55% + 大学化学约18.3%（安大物理化学硕士强项） + 课程与教学论约26.7%",
     "interview": "无生上课(80%) + 答辩(20%)，备课45分钟、试讲+答辩15分钟，占总成绩50%",
     "final_formula": "总成绩 = 笔试合成成绩 ÷ 1.2 × 0.5 + 面试成绩 × 0.5"
   }

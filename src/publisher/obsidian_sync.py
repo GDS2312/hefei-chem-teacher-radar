@@ -1,4 +1,4 @@
-"""同步每日合肥化学考情简报到 Obsidian 个人生活系统。"""
+"""同步每日合肥化学考情简报到 Obsidian 个人生活系统（按四层信息定位排版）。"""
 from __future__ import annotations
 
 from datetime import datetime
@@ -23,8 +23,9 @@ def sync_daily_report_to_obsidian(
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     out_path = OBSIDIAN_DAILY_DIR / f"{today}.md"
 
-    red = [i for i in items if i["level"] == "red"]
-    yellow = [i for i in items if i["level"] == "yellow"]
+    urgent = [i for i in items if i["level"] == "urgent"]
+    notices = [i for i in items if i["level"] == "notice"]
+    refs = [i for i in items if i["level"] == "reference"]
     ok_cnt = sum(1 for h in health if h["status"] == "ok")
 
     lines = [
@@ -32,32 +33,42 @@ def sync_daily_report_to_obsidian(
         "",
         f"> 更新时间：{now} ｜ 在线看板：{site_url} ｜ 信源正常：{ok_cnt}/{len(health)}",
         "",
-        f"- 🔴 紧急/重点正式编公告：**{len(red)}** 条",
-        f"- 🟡 关注动态（政策/D类/编外）：**{len(yellow)}** 条",
+        f"- 🚨 眼下紧急要办：**{len(urgent)}** 条",
+        f"- 📢 重点关注通知/公告：**{len(notices)}** 条",
+        f"- 📊 仅供参考（录取/公示/报名动态）：**{len(refs)}** 条",
         "",
     ]
 
-    if red:
-        lines.append("## 🔴 紧急与重点行动")
+    if urgent:
+        lines.append("## 🚨 一、眼下紧急要办")
         lines.append("")
-        for it in red[:15]:
-            stars = "⭐" * int(it.get("comfort_stars") or 0)
-            lines.append(f"### [{it['region']}] {it['title']} {stars}")
+        for it in urgent[:15]:
+            lines.append(f"### [{it['region']}] {it['title']}")
             lines.append(f"- **来源**：{it['source_name']}（{it['published_at']}）")
             lines.append(f"- **资格核验**：{it.get('eligibility_reason', '')}")
-            lines.append(f"- **白话结论**：{it.get('summary', '')}")
+            lines.append(f"- **核心要点**：{it.get('summary', '')}")
             if it.get("deadline"):
                 lines.append(f"- **关键截止**：{it['deadline_label']} `{it['deadline']}`")
             lines.append(f"- **原文链接**：{it['url']}")
             lines.append("")
-
-    if yellow:
-        lines.append("## 🟡 重点关注动态")
+    else:
+        lines.append("## 🚨 一、眼下紧急要办")
         lines.append("")
-        for it in yellow[:20]:
-            lines.append(
-                f"- **[{it['region']}]** [{it['title']}]({it['url']}) — {it.get('summary', '')}（{it['source_name']}，{it['published_at']}）"
-            )
+        lines.append("- ✅ 今日无紧急待办，安心按阶段计划备考。")
+        lines.append("")
+
+    if notices:
+        lines.append("## 📢 二、重点关注 · 通知与公告")
+        lines.append("")
+        for it in notices[:15]:
+            lines.append(f"- **[{it['region']}]** [{it['title']}]({it['url']}) — {it.get('summary', '')}（{it['source_name']}，{it['published_at']}）")
+        lines.append("")
+
+    if refs:
+        lines.append("## 📊 三、仅供参考（录取/公示/补检动态，无需操作）")
+        lines.append("")
+        for it in refs[:15]:
+            lines.append(f"- [{it['region']}] [{it['title']}]({it['url']})（{it['source_name']}，{it['published_at']}）")
         lines.append("")
 
     lines.append("## 📡 今日信源健康状态")
