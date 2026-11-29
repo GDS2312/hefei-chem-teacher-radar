@@ -128,14 +128,14 @@ official_sources:
     priority: 85
 
   - id: "dist_shushan"
-    name: "蜀山区-政府/教体公告"
+    name: "蜀山区-教体局通知公告"
     tier: "T1_DISTRICT"
     region: "蜀山区"
-    url: "https://www.hfss.gov.cn/"
+    url: "https://www.hfss.gov.cn/zqdh/jytyj/tzgg/index.html"
     mode: "playwright"
     encoding: "utf-8"
-    filter_keywords: ["教师", "招聘", "中学", "高中", "化学", "教体", "拟聘"]
-    priority: 82
+    filter_keywords: ["教师", "招聘", "中学", "高中", "化学", "教体", "拟聘", "择岗", "面试"]
+    priority: 85
 
   - id: "dist_yaohai"
     name: "瑶海区-政府/教体公告"
@@ -155,6 +155,16 @@ official_sources:
     mode: "playwright"
     encoding: "utf-8"
     filter_keywords: ["教师", "招聘", "中学", "高中", "化学", "中科大附中", "拟聘", "面试"]
+    priority: 85
+
+  - id: "dist_gaoxin_main"
+    name: "高新区-通知公告主栏（教育人才）"
+    tier: "T1_DISTRICT"
+    region: "高新区"
+    url: "https://gxq.hefei.gov.cn/tzgg/index.html"
+    mode: "playwright"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "教育人才", "中学", "高中", "化学", "招聘"]
     priority: 85
 
   - id: "dist_jingkai"
@@ -204,8 +214,18 @@ official_sources:
     region: "合肥全市"
     url: "https://ah.offcn.com/html/jiaoshi/"
     mode: "http"
-    encoding: "gb18030"
-    filter_keywords: ["合肥", "肥西", "肥东", "长丰", "巢湖", "包河", "蜀山", "庐阳", "瑶海", "高新", "经开", "新站", "安徽", "统考", "大纲", "化学"]
+    encoding: "utf-8"
+    filter_keywords: ["合肥", "肥西", "肥东", "长丰", "巢湖", "包河", "蜀山", "庐阳", "瑶海", "高新", "经开", "新站", "安徽", "统考", "大纲", "化学", "教师"]
+    priority: 88
+
+  - id: "wx_mirror_zhengshuo"
+    name: "正说教育（本地考情公众号同源）"
+    tier: "T2_WECHAT_MIRROR"
+    region: "合肥全市"
+    url: "https://www.ahjsksw.com/"
+    mode: "http"
+    encoding: "utf-8"
+    filter_keywords: ["合肥", "肥西", "肥东", "长丰", "巢湖", "安徽", "教师", "化学", "大纲", "进面", "单招"]
     priority: 88
 
   - id: "wx_mirror_shichu"
@@ -249,14 +269,14 @@ official_sources:
     filter_keywords: ["招聘", "教师", "化学", "编外", "校招", "公告"]
     priority: 72
 
-# === T2 微信公众号附加配置（免 Docker：opencli 可选 + 手动粘贴公众号文章入库 + 自定义第三方 RSS）===
+# === T2 微信公众号与全网招考配置（完全免 Docker）===
 wechat_sources:
-  custom_rss_feeds: []  # 若后续使用任何免 Docker 第三方公众号 RSS（如 wechat2rss 等），直接填 URL 即可自动拉取
-  opencli_fallback:
-    enabled: true
-    keywords:
-      - "合肥 教师招聘"
-      - "合肥 高中化学 教师"
+  zhihu_global_queries:
+    - "合肥 高中化学 教师招聘 2026 2027"
+    - "合肥 教师编 2027 公告 笔试大纲"
+    - "肥西 肥东 长丰 教师招聘 2026 2027"
+  weread_book_ids: []   # 运行 python3 src/wechat_login.py 扫一次码后可填目标公众号 MP_WXS_xxx ID
+  custom_rss_feeds: []  # 可选填入任意第三方免 Docker 公众号 RSS
   target_accounts:
     - name: "合肥市教育局发布"
       category: "官方权威"
@@ -275,10 +295,13 @@ wechat_sources:
       sync_via: "ah.huatu.com/jiaoshi（免Docker同源直抓）"
     - name: "安徽中公教师考试"
       category: "岗位检索"
-      sync_via: "ah.offcn.com/html/jiaoshi（免Docker同源直抓）"
+      sync_via: "ah.offcn.com/html/jiaoshi（免Docker UTF-8直抓）"
     - name: "师出教育"
       category: "本土机构"
       sync_via: "shichuedu.com（免Docker同源直抓）"
-    - name: "正说教师 / 山香教招 / 合肥发布"
-      category: "微信补充"
-      sync_via: "opencli 微信检索 + 手机转发链接一键导入脚本"
+    - name: "正说教师"
+      category: "本地考情数据"
+      sync_via: "ahjsksw.com + zhihu-cli 全网检索（免Docker）"
+    - name: "任意指定公众号本体"
+      category: "按需精准直拉"
+      sync_via: "纯Python微信读书直连（python3 src/wechat_login.py 扫3秒码，零Docker）+ 单篇链接一键入库"

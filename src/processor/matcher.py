@@ -145,31 +145,45 @@ def _build_structured_summary(
             return "【仅供参考 · 选岗数据】官方报名人数统计，报名季用来避开 30:1 以上扎堆岗。"
         return f"【仅供参考】{region}招考过程/结果类动态，无需立即操作。"
 
-    # 针对“重点通知/公告”提炼真实信息（尽量从正文抽取关键句）
-    snippet = ""
+    # 针对“重点通知/公告”自动提取 6 要素白话事实（化学岗人数、学历、经验门槛、年龄、截止时间、建议）
+    facts: List[str] = []
     if body:
-        # 抽一条含关键数字/时间/招聘对象的真实句子
-        for sent in re.split(r"[。！？\n]", body):
-            s = sent.strip()
-            if 15 <= len(s) <= 110 and any(k in s for k in ("化学", "招聘", "名", "报名", "笔试", "大纲", "资格", "学历", "硕士", "本科")):
-                if not any(bad in s for bad in ("网站地图", "无障碍", "版权所有", "ICP备", "公网安备")):
-                    snippet = s
-                    break
+        # 1) 化学岗与人数
+        m_chem = re.search(r"(高中\s*化学|初中\s*化学|中学\s*化学|化学)\s*[：:|\s]*([^\s。，,；;]{0,12}?)\s*(\d+)\s*(?:名|人|\b)", body)
+        if m_chem:
+            facts.append(f"🧪 岗位：{m_chem.group(1).replace(' ','')} {m_chem.group(3)} 人")
+        elif has_real_chem:
+            facts.append("🧪 正文明确涉及化学学科")
+        else:
+            facts.append("🧪 正文未明确单列化学岗（建议点原文复核）")
 
-    if has_real_chem:
-        base = f"原文直接涉及化学学科。{snippet or '请点击原文核对具体岗位条件与报名方式'}。"
-    elif category == "policy" and "大纲" in title:
-        base = f"省/市笔试大纲核心文件（合肥单招沿用省大纲）。建议：立即对照核查化学与教综考点变动。"
+        # 2) 学历与经验门槛
+        m_deg = re.search(r"(硕士研究生及以上|研究生及以上|本科毕业生及以上|第一学历本科|本科及以上)", body)
+        m_exp = re.search(r"(有?\d+年及以上(?:工作|教学|从教)经[历验]|应届毕业生|高三毕业班经验)", body)
+        m_age = re.search(r"(?:年龄)?(?:不超过|在)?(\d{2})周岁以下", body)
+        req_bits = []
+        if m_deg:
+            req_bits.append(m_deg.group(1))
+        if m_exp:
+            req_bits.append(f"硬门槛：{m_exp.group(1)}")
+        if m_age:
+            req_bits.append(f"{m_age.group(1)}周岁以下")
+        if req_bits:
+            facts.append("🎓 条件：" + " · ".join(req_bits))
+
+    if category == "policy" and "大纲" in title:
+        facts.append("👉 建议：合肥单招沿用省大纲，立即核对化学与教综考点变化")
     elif category == "contract":
-        base = f"编外/民办校招动态（可作积累高中教学经历跳板）。{snippet or ''}"
+        facts.append("👉 定位：民办/编外校招，可作攒高中教学经历跳板（非正式编制）")
     elif category == "formal":
-        base = f"{region}教师编正式招考通知。{snippet or '待岗位表发布后自动解析化学岗。'}"
-    else:
-        base = snippet or f"{region}招考相关通知，点击原文查看详情。"
+        facts.append("👉 定位：合肥正式编制核心通告，重点盯紧报名与岗位表")
 
     if deadline:
-        base += f" ⏰ {deadline_label}：{deadline}。"
-    return base.strip()
+        facts.append(f"⏰ {deadline_label}：{deadline}")
+
+    if facts:
+        return " ｜ ".join(facts)
+    return f"{region}招考相关通知，点击原文查看详情。"
 
 
 def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -> Dict[str, Any]:

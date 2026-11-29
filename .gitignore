@@ -2,6 +2,8 @@
 data/radar.db
 data/attachments/
 data/feishu_preview.json
+data/.wechat_session.json
+data/reg_snapshots/
 wewe-rss/data/
 logs/
 __pycache__/

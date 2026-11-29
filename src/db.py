@@ -253,6 +253,26 @@ def get_latest_health(db_path: Path = DB_PATH) -> List[Dict[str, Any]]:
     return [dict(r) for r in rows]
 
 
+def get_consecutive_error_sources(min_streak: int = 2, db_path: Path = DB_PATH) -> List[Dict[str, Any]]:
+    """P3 告警防抖：仅返回最近连续 min_streak 次巡检均为 error 的信源，避免偶发抖动误报。"""
+    with get_conn(db_path) as conn:
+        runs = [r["run_at"] for r in conn.execute("SELECT DISTINCT run_at FROM source_health ORDER BY run_at DESC LIMIT ?", (min_streak,)).fetchall()]
+        if len(runs) < min_streak:
+            return []
+        q = ",".join("?" for _ in runs)
+        rows = conn.execute(
+            f"""
+            SELECT source_id, source_name, source_tier, MAX(message) AS message, COUNT(*) AS err_cnt
+            FROM source_health
+            WHERE run_at IN ({q}) AND status = 'error'
+            GROUP BY source_id, source_name, source_tier
+            HAVING COUNT(*) >= ?
+            """,
+            (*runs, min_streak),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
 def get_unpushed_red_items(db_path: Path = DB_PATH) -> List[Dict[str, Any]]:
     with get_conn(db_path) as conn:
         rows = conn.execute(

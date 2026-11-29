@@ -13,10 +13,12 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from src.collectors.official import collect_official_sources
+from src.collectors.official import _fetch_detail_and_attachments, collect_official_sources
+from src.collectors.attachment_parser import extract_chem_positions_from_attachments
 from src.collectors.wechat import collect_wechat_sources
 from src.db import (
     get_all_items,
+    get_consecutive_error_sources,
     get_latest_health,
     get_unpushed_red_items,
     init_db,
@@ -78,13 +80,24 @@ def run_pipeline(mode: str = "daily", skip_wechat: bool = False, skip_push: bool
             message=h["message"],
         )
 
-    # 4. 排雷评估 + 去重入库
+    # 4. 排雷评估 + 强制对首页 urgent/notice 空正文条目补抓详情页（确保 6 要素白话卡片精准）+ 去重入库
     raw_items = official_items + wechat_items
     new_count = 0
     red_new = 0
     yellow_new = 0
     for raw in raw_items:
         evaluated = evaluate_item(raw, profile)
+        if evaluated["level"] in ("urgent", "notice") and not evaluated.get("raw_text"):
+            enc = "gb18030" if any(d in raw["url"] for d in ("huatu.com", "ahteacher.com", "hfpta.com")) else "utf-8"
+            body, atts, d_date = _fetch_detail_and_attachments(raw["url"], "http", enc)
+            if body:
+                raw["raw_text"] = body
+                if d_date and not raw.get("published_at"):
+                    raw["published_at"] = d_date
+                if atts:
+                    raw["attachments"] = atts
+                    raw["chem_positions"] = extract_chem_positions_from_attachments(atts, referer=raw["url"])
+                evaluated = evaluate_item(raw, profile)
         is_new = upsert_item(evaluated)
         if is_new:
             new_count += 1
@@ -113,10 +126,10 @@ def run_pipeline(mode: str = "daily", skip_wechat: bool = False, skip_push: bool
     if obs_path:
         print(f"  Obsidian 日报已同步：{obs_path}")
 
-    # 7. 飞书红灯推送（未配 Webhook 时自动输出 data/feishu_preview.json）
+    # 7. 飞书红灯推送（P3 告警防抖：同一信源连续 2 次失败才告警）
     if not skip_push:
         unpushed_red = get_unpushed_red_items()
-        err_sources = [h for h in all_health if h["status"] == "error"]
+        err_sources = get_consecutive_error_sources(min_streak=2)
         sent = send_feishu_alert(unpushed_red, err_sources)
         if sent:
             mark_pushed_feishu([i["id"] for i in unpushed_red])
