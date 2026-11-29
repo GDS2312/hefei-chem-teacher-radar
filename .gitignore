@@ -1,0 +1,9 @@
+.env
+data/radar.db
+data/attachments/
+data/feishu_preview.json
+wewe-rss/data/
+logs/
+__pycache__/
+*.pyc
+.DS_Store

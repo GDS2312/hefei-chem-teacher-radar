@@ -1,0 +1,15 @@
+services:
+  wewe-rss:
+    image: cooderl/wewe-rss-sqlite:latest
+    container_name: hefei-radar-wewe-rss
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      - DATABASE_TYPE=sqlite
+      - AUTH_CODE=hefei-chem-radar
+      - FEED_MODE=fulltext
+      - CRON_EXPRESSION=35 7,19 * * *
+      - UPDATE_DELAY_TIME=60
+    volumes:
+      - ./data:/app/data

@@ -1,0 +1,185 @@
+# 合肥高中化学教师考编每日情报雷达 — 实测信源清单
+# 说明：
+# - mode: "http" 表示直连 HTTP 即可；"playwright" 表示需 Stealth Playwright 绕过政务云 521 反爬
+# - tier: "T1_CORE" (市省核心官网) / "T1_DISTRICT" (区县官网) / "T2_WECHAT" (公众号) / "T3_AGG" (垂直汇总)
+
+official_sources:
+  # === T1 市/省核心官网（每日抓 2 次）===
+  - id: "hf_jszp"
+    name: "合肥市中小学教师招聘考试网"
+    tier: "T1_CORE"
+    region: "市直/全市"
+    url: "https://hfjszp.hfjyyun.net.cn/jszkw/"
+    mode: "playwright"
+    encoding: "utf-8"
+    filter_keywords: []  # 全站均为教师招聘核心公告，全收
+    priority: 100
+
+  - id: "hf_jyj"
+    name: "合肥市教育局-通知公告"
+    tier: "T1_CORE"
+    region: "市直/全市"
+    url: "https://jyj.hefei.gov.cn/jydt/tzgg/index.html"
+    mode: "playwright"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "招聘", "招考", "笔试", "面试", "化学", "资格复审", "拟聘", "录用", "引进", "公示", "大纲", "考编"]
+    priority: 100
+
+  - id: "hf_gov_zkzp"
+    name: "合肥市政府-招考招聘专栏"
+    tier: "T1_CORE"
+    region: "市直/全市"
+    url: "https://www.hefei.gov.cn/zwfw/bmlqfwzq/bmfwzq/lysd/zkzp/"
+    mode: "playwright"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "学校", "中学", "高中", "教育", "化学", "事业单位"]
+    priority: 90
+
+  - id: "hf_pta"
+    name: "合肥人事考试网"
+    tier: "T1_CORE"
+    region: "市直/全市"
+    url: "http://www.hfpta.com/"
+    mode: "http"
+    encoding: "gb18030"
+    filter_keywords: ["教师", "事业单位", "教育", "中学", "学院", "化学", "公开招聘", "D类"]
+    priority: 85
+
+  - id: "ah_jyt"
+    name: "安徽省教育厅-通知公告"
+    tier: "T1_CORE"
+    region: "安徽省级"
+    url: "https://jyt.ah.gov.cn/xwzx/tzgg/index.html"
+    mode: "http"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "招聘", "统考", "大纲", "资格", "特岗", "编制", "高中"]
+    priority: 95
+
+  - id: "ah_pta"
+    name: "安徽省人事考试网"
+    tier: "T1_CORE"
+    region: "安徽省级"
+    url: "http://www.apta.gov.cn/Officer"
+    mode: "http"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "事业单位", "教育", "中小学", "D类"]
+    priority: 80
+
+  # === T1 高优区县官网（肥西/肥东/巢湖/长丰 + 主城代表）===
+  - id: "dist_feixi"
+    name: "肥西县人民政府"
+    tier: "T1_DISTRICT"
+    region: "肥西县"
+    url: "https://www.ahfeixi.gov.cn/"
+    mode: "playwright"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "招聘", "中学", "高中", "化学", "教育", "公示"]
+    priority: 95
+
+  - id: "dist_feidong"
+    name: "肥东县人民政府"
+    tier: "T1_DISTRICT"
+    region: "肥东县"
+    url: "https://www.feidong.gov.cn/"
+    mode: "playwright"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "招聘", "中学", "高中", "化学", "教育", "公示"]
+    priority: 85
+
+  - id: "dist_chaohu"
+    name: "巢湖市人民政府"
+    tier: "T1_DISTRICT"
+    region: "巢湖市"
+    url: "https://www.chaohu.gov.cn/"
+    mode: "playwright"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "招聘", "中学", "高中", "化学", "教育", "公示"]
+    priority: 85
+
+  - id: "dist_changfeng"
+    name: "长丰县人民政府"
+    tier: "T1_DISTRICT"
+    region: "长丰县"
+    url: "https://www.changfeng.gov.cn/"
+    mode: "playwright"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "招聘", "中学", "高中", "化学", "教育", "公示"]
+    priority: 85
+
+  - id: "dist_luyang"
+    name: "庐阳区政府/教育"
+    tier: "T1_DISTRICT"
+    region: "庐阳区"
+    url: "http://www.hfly.net/"
+    mode: "http"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "招聘", "中学", "高中", "化学", "公示"]
+    priority: 75
+
+  # === T3 垂直招考汇总网（防漏保险丝 + 各区复审/编外补齐）===
+  - id: "agg_ahteacher"
+    name: "安徽教师招考网（合肥动态）"
+    tier: "T3_AGG"
+    region: "合肥全市"
+    url: "https://www.ahteacher.com/jszk/"
+    mode: "http"
+    encoding: "gb18030"
+    filter_keywords: ["合肥", "肥西", "肥东", "长丰", "巢湖", "庐江", "包河", "蜀山", "庐阳", "瑶海", "高新", "经开", "新站", "安徽", "统考", "大纲", "化学"]
+    priority: 90
+
+  - id: "agg_ahhfjob"
+    name: "合肥人才网（教师/编外）"
+    tier: "T3_AGG"
+    region: "合肥全市"
+    url: "https://www.ahhfjob.com/"
+    mode: "http"
+    encoding: "utf-8"
+    filter_keywords: ["教师", "高中", "中学", "化学", "学校", "教务", "编制"]
+    priority: 70
+
+# === T2 微信公众号配置（双保险：WeWe-RSS 精准盯号 + opencli 关键词兜底）===
+wechat_sources:
+  wewe_rss:
+    enabled: true
+    base_url: "http://127.0.0.1:4000"
+    # 部署后在 WeWe-RSS 后台订阅以下 10 个核心号，程序自动拉取 /feeds/all.atom 或各号 feed
+    target_accounts:
+      - name: "合肥市教育局发布"
+        category: "官方权威"
+        priority: 100
+      - name: "安徽省教育厅"
+        category: "官方权威"
+        priority: 95
+      - name: "合肥发布"
+        category: "官方政务"
+        priority: 85
+      - name: "合肥本地宝"
+        category: "综合聚合"
+        priority: 95
+      - name: "安徽教师招考网"
+        category: "半官方聚合"
+        priority: 90
+      - name: "正说教师"
+        category: "本地考情数据"
+        priority: 85
+      - name: "师出教育"
+        category: "本土机构数据"
+        priority: 80
+      - name: "合肥华图教师"
+        category: "报名数据"
+        priority: 80
+      - name: "安徽中公教师考试"
+        category: "岗位检索"
+        priority: 75
+      - name: "山香教招总部"
+        category: "考情与教材"
+        priority: 75
+
+  opencli_fallback:
+    enabled: true
+    keywords:
+      - "合肥 教师招聘"
+      - "合肥 高中化学 教师"
+      - "肥西 教师招聘"
+      - "安徽 教师统考 大纲"
+      - "合肥 编外 化学 教师"
