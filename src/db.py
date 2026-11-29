@@ -217,7 +217,7 @@ def get_all_items(limit: int = 300, db_path: Path = DB_PATH) -> List[Dict[str, A
             """
             SELECT * FROM items
             ORDER BY
-                CASE level WHEN 'red' THEN 1 WHEN 'yellow' THEN 2 WHEN 'green' THEN 3 ELSE 4 END,
+                CASE level WHEN 'red' THEN 1 WHEN 'yellow' THEN 2 WHEN 'green' THEN 3 WHEN 'history' THEN 4 ELSE 5 END,
                 published_at DESC,
                 score DESC,
                 id DESC

@@ -420,19 +420,19 @@
     <!-- 四格核心指标 -->
     <section class="kpi-grid">
       <div class="kpi red" onclick="quickFilter('red')">
-        <div class="kpi-label">🔴 紧急 / 正式编重点</div>
+        <div class="kpi-label">🔴 近期紧急重点（45天内）</div>
         <div class="kpi-val" id="kpiRed">0</div>
-        <div class="kpi-hint">合肥新任教师公告、复审、面试、省大纲</div>
+        <div class="kpi-hint">最新合肥新任教师公告、复审、面试、省大纲</div>
       </div>
       <div class="kpi amber" onclick="quickFilter('yellow')">
-        <div class="kpi-label">🟡 重点关注动态</div>
+        <div class="kpi-label">🟡 近期关注动态（45天内）</div>
         <div class="kpi-val" id="kpiYellow">0</div>
-        <div class="kpi-hint">政策风向、事业单位 D 类、含化学编外</div>
+        <div class="kpi-hint">近期政策风向、事业单位 D 类、含化学编外</div>
       </div>
       <div class="kpi green" onclick="quickFilter('chem')">
-        <div class="kpi-label">🧪 命中化学学科</div>
+        <div class="kpi-label">🧪 近期命中化学</div>
         <div class="kpi-val" id="kpiChem">0</div>
-        <div class="kpi-hint">含正文提及或附件自动抽出的化学岗</div>
+        <div class="kpi-hint">近 45 天含化学学科或附件岗位表</div>
       </div>
       <div class="kpi" onclick="switchTab('health')">
         <div class="kpi-label">📡 今日信源健康</div>
@@ -453,15 +453,16 @@
     <section id="panel-radar" class="panel active">
       <div class="toolbar">
         <div class="chips" id="filterChips">
-          <button class="chip active" data-f="all">全部有效</button>
-          <button class="chip" data-f="red">🔴 紧急重点</button>
-          <button class="chip" data-f="yellow">🟡 重点关注</button>
+          <button class="chip active" data-f="all">🔥 最新前沿（45天内）</button>
+          <button class="chip" data-f="red">🔴 近期紧急</button>
+          <button class="chip" data-f="yellow">🟡 近期关注</button>
           <button class="chip" data-f="chem">🧪 含化学</button>
           <button class="chip" data-f="comfort">⭐⭐⭐ 舒适首选</button>
           <button class="chip" data-f="formal">正式编制</button>
           <button class="chip" data-f="d_class">事业编D类</button>
           <button class="chip" data-f="contract">编外/民办</button>
           <button class="chip" data-f="star">⭐ 我的重点盯</button>
+          <button class="chip" data-f="history">📦 往期历史</button>
           <button class="chip" data-f="folded">已折叠/排雷</button>
         </div>
         <input class="search-box" id="searchInput" type="search" placeholder="搜索学校、区县、关键词..." />
@@ -589,9 +590,10 @@
       document.getElementById("milestoneStrip").innerHTML = msHtml;
 
       const items = DATA.items || [];
-      const red = items.filter(i => i.level === "red").length;
-      const yellow = items.filter(i => i.level === "yellow").length;
-      const chem = items.filter(i => i.level !== "folded" && (i.chem_count > 0 || (i.title + i.summary).includes("化学"))).length;
+      const activeItems = items.filter(i => i.level !== "folded" && i.level !== "history");
+      const red = activeItems.filter(i => i.level === "red").length;
+      const yellow = activeItems.filter(i => i.level === "yellow").length;
+      const chem = activeItems.filter(i => i.chem_count > 0 || (i.title + i.summary).includes("化学")).length;
       const health = DATA.health || [];
       const okCnt = health.filter(h => h.status === "ok").length;
 
@@ -604,6 +606,17 @@
         errCnt > 0 ? `⚠️ ${errCnt} 个信源异常，点此检查` : "核心官网链路运行正常";
     }
 
+    function freshnessBadge(pubDate, level) {
+      if (level === "history") return '<span class="badge gray">📦 往期/已过期</span>';
+      if (!pubDate) return '<span class="badge gray">日期未标注</span>';
+      const age = -daysUntil(pubDate);
+      if (age <= 0) return '<span class="badge red">🔥 今日新出</span>';
+      if (age <= 3) return `<span class="badge red">🆕 ${age}天前</span>`;
+      if (age <= 7) return `<span class="badge amber">近7天 · ${pubDate}</span>`;
+      if (age <= 30) return `<span class="badge blue">${pubDate}</span>`;
+      return `<span class="badge gray">${pubDate}</span>`;
+    }
+
     function categoryLabel(c) {
       return { formal: "正式编制", d_class: "事业编D类", contract: "编外/民办", policy: "政策/大纲", info: "参考资讯" }[c] || "资讯";
     }
@@ -611,8 +624,9 @@
     function levelBadge(lv) {
       if (lv === "red") return '<span class="badge red">🔴 紧急重点</span>';
       if (lv === "yellow") return '<span class="badge amber">🟡 重点关注</span>';
+      if (lv === "history") return '<span class="badge gray">📦 往期历史</span>';
       if (lv === "folded") return '<span class="badge gray">已折叠/排雷</span>';
-      return '<span class="badge blue">🟢 参考</span>';
+      return '<span class="badge blue">🟢 近期参考</span>';
     }
 
     function comfortBadge(it) {
@@ -629,15 +643,19 @@
 
       const filtered = items.filter(it => {
         const st = userState[it.dedup_key] || {};
-        if (activeFilter !== "folded" && it.level === "folded") return false;
-        if (activeFilter !== "folded" && st.ignored) return false;
-        if (activeFilter === "red" && it.level !== "red") return false;
-        if (activeFilter === "yellow" && it.level !== "yellow") return false;
-        if (activeFilter === "chem" && !(it.chem_count > 0 || (it.title + it.summary).includes("化学"))) return false;
-        if (activeFilter === "comfort" && !["tier1", "tier2"].includes(it.comfort_tier)) return false;
-        if (["formal", "d_class", "contract"].includes(activeFilter) && it.category !== activeFilter) return false;
-        if (activeFilter === "star" && !st.starred) return false;
-        if (activeFilter === "folded" && !(it.level === "folded" || st.ignored)) return false;
+        if (activeFilter === "history") {
+          if (it.level !== "history") return false;
+        } else if (activeFilter === "folded") {
+          if (!(it.level === "folded" || st.ignored)) return false;
+        } else {
+          if (it.level === "folded" || it.level === "history" || st.ignored) return false;
+          if (activeFilter === "red" && it.level !== "red") return false;
+          if (activeFilter === "yellow" && it.level !== "yellow") return false;
+          if (activeFilter === "chem" && !(it.chem_count > 0 || (it.title + it.summary).includes("化学"))) return false;
+          if (activeFilter === "comfort" && !["tier1", "tier2"].includes(it.comfort_tier)) return false;
+          if (["formal", "d_class", "contract"].includes(activeFilter) && it.category !== activeFilter) return false;
+          if (activeFilter === "star" && !st.starred) return false;
+        }
         if (q) {
           const hay = `${it.title} ${it.region} ${it.source_name} ${it.summary}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -646,12 +664,19 @@
       });
 
       const el = document.getElementById("feedList");
+      const activeRed = items.filter(i => i.level === "red").length;
+      const calmBanner = (activeFilter === "all" && activeRed === 0)
+        ? `<div class="card" style="border-left-color:var(--green);background:var(--green-soft);padding:12px 16px;">
+             <div style="font-size:13.5px;color:#065f46;font-weight:600;">✅ 近 45 天暂无新的合肥正式编化学紧急公告（当前处于 2027 备考期，往期旧公告已自动归入「📦 往期历史」）</div>
+           </div>`
+        : "";
+
       if (!filtered.length) {
-        el.innerHTML = `<div class="empty">当前筛选条件下暂无条目。可切换「全部有效」或查看「2026-2027 选岗参谋」。</div>`;
+        el.innerHTML = calmBanner + `<div class="empty">当前筛选条件下暂无最新条目。可点击「📦 往期历史」回看去年公告，或查看「2026-2027 选岗参谋」。</div>`;
         return;
       }
 
-      el.innerHTML = filtered.map(it => {
+      el.innerHTML = calmBanner + filtered.map(it => {
         const st = userState[it.dedup_key] || {};
         const dLeft = it.deadline ? daysUntil(it.deadline) : null;
         const ddlBadge = it.deadline
@@ -677,6 +702,7 @@
         return `
           <article class="card level-${esc(it.level)} ${st.read ? "state-read" : ""} ${st.starred ? "state-star" : ""}">
             <div class="card-meta">
+              ${freshnessBadge(it.published_at, it.level)}
               ${levelBadge(it.level)}
               <span class="badge gray">${esc(it.region)}</span>
               <span class="badge gray">${categoryLabel(it.category)}</span>

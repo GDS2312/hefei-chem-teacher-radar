@@ -75,14 +75,54 @@ def extract_deadline(text: str) -> Tuple[str, str]:
     return "", ""
 
 
-def extract_publish_date(text: str) -> str:
+def extract_publish_date(text: str, url: str = "") -> str:
+    # 1. 优先匹配文本中明确带年月日的日期
     m = re.search(r"(202[4-9])[-./年](\d{1,2})[-./月](\d{1,2})", text)
     if m:
         try:
             return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).strftime("%Y-%m-%d")
         except ValueError:
             pass
-    return datetime.now().strftime("%Y-%m-%d")
+    # 2. 尝试从 URL 中提取 /2026/1019/ 或 /20261019/
+    if url:
+        m_url = re.search(r"/(202[4-9])[/-]?(\d{2})[/-]?(\d{2})/", url)
+        if m_url:
+            try:
+                return date(int(m_url.group(1)), int(m_url.group(2)), int(m_url.group(3))).strftime("%Y-%m-%d")
+            except ValueError:
+                pass
+    # 3. 抽不到明确日期时绝不伪造“今天”，返回空字符串
+    return ""
+
+
+def is_stale_item(title: str, pub_date: str, deadline: str, max_age_days: int = 45) -> Tuple[bool, str]:
+    """判断条目是否属于往期历史/已过期，防止旧公告霸占“今日前沿”首屏。"""
+    today = date.today()
+
+    # 1. 明确截止日期已过
+    if deadline:
+        try:
+            if date.fromisoformat(deadline) < today:
+                return True, f"已过截止日({deadline})"
+        except ValueError:
+            pass
+
+    # 2. 标题明确标注往年（2024/2025）或当年上半年（当现在已 ≥ 10 月）
+    if any(y in title for y in ("2023年", "2024年", "2025年")):
+        return True, "往年历史公告"
+    if today.month >= 10 and "2026年度上半年" in title:
+        return True, "往期上半年公告"
+
+    # 3. 发布日期距今超过 max_age_days（默认 45 天）
+    if pub_date:
+        try:
+            age = (today - date.fromisoformat(pub_date)).days
+            if age > max_age_days:
+                return True, f"发布已超 {age} 天"
+        except ValueError:
+            pass
+
+    return False, ""
 
 
 def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -> Dict[str, Any]:
@@ -96,8 +136,9 @@ def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -
     full_text = f"{title}\n{body}"
 
     region = detect_region(title, body, item.get("region", "合肥全市"))
-    pub_date = item.get("published_at") or extract_publish_date(full_text)
+    pub_date = item.get("published_at") or extract_publish_date(full_text, item.get("url", ""))
     deadline, deadline_label = extract_deadline(full_text)
+    stale, stale_reason = is_stale_item(title, pub_date, deadline, max_age_days=45)
 
     # 1. 分类判定（正式编 / 事业编D类 / 编外民办 / 政策大纲 / 参考资讯）
     category = "info"
@@ -109,6 +150,12 @@ def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -
         category = "policy"
     elif any(k in full_text for k in ["新任教师", "公开招聘", "教师招聘", "教师招考", "笔试成绩", "资格复审", "面试", "报名情况", "拟聘", "体检", "岗位表"]):
         category = "formal"
+
+    # 过滤明显与教育/教师/化学无关的单一委办局事业单位公示（如发改委/巡视新闻/审计/出版等）
+    non_edu_noise = any(
+        k in title
+        for k in ["发展和改革委员会", "巡视", "出版专业", "审计专业", "卫生专业", "护士", "采购项目", "足球", "田径", "社区教育", "诵写讲", "涉外经济职业学院"]
+    ) and not any(k in title for k in ["教师", "化学", "中学", "高中", "教体", "教育厅"])
 
     # 2. 资格自动核验（本科应用化学 070302 + 硕士物理化学 070304 + 高中化学教资）
     eligibility = "check"
@@ -192,10 +239,16 @@ def evaluate_item(item: Dict[str, Any], profile: Dict[str, Any] | None = None) -
         except ValueError:
             days_left = None
 
-    if is_folded or is_marketing or (not is_hefei and not is_anhui_policy):
+    if is_folded or is_marketing or non_edu_noise or (not is_hefei and not is_anhui_policy):
         level = "folded"
     elif eligibility == "excluded":
         level = "folded"
+    elif stale:
+        # 往期/已过期公告绝不再亮红灯或黄灯，自动沉降到 history 往期档案
+        level = "history"
+    elif not pub_date:
+        # 无明确发布日期的常驻页面链接，归为参考绿灯而不抢占红/黄灯
+        level = "green"
     elif (
         (category == "formal" and is_hefei and has_chem)
         or (category == "formal" and is_hefei and any(k in title for k in ["公开招聘公告", "招聘公告", "报名情况", "各县区公告合集", "笔试成绩", "资格复审", "专业测试", "面试通知"]))
