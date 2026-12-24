@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 08:31",
+  "generated_at": "2026-12-24 20:31",
   "mode": "daily",
   "candidate": {
     "name": "合肥高中化学考编雷达",
@@ -3974,6 +3974,174 @@
       "attachments": []
     },
     {
+      "id": 328,
+      "dedup_key": "item:884ac71b439412e1",
+      "title": "关于延长合肥市公安局2026年公开招聘警务辅助人员报名时间的通知",
+      "url": "http://www.hfpta.com/click.php?id=10167",
+      "source_id": "hf_pta",
+      "source_name": "合肥人事考试网",
+      "source_tier": "T1_CORE",
+      "region": "合肥全市",
+      "published_at": "2026-12-24",
+      "fetched_at": "2026-12-24 20:31:27",
+      "raw_text": "合肥人事考试网--人事考试 现在的位置 : 人事考试=> 公务员及社会化考试 关于延长合肥市公安局2026年公开招聘警务辅助人员报名时间的通知 【发布时间: 2026-12-24】 【浏览次数:3756】 【信息来源:合肥人事考试网】 各位考生： 合肥市公安局 2026 年公开招聘警务辅助人员原统一报名时间截止到 12 月 24 日 11:00 ，鉴于当前报名人数较多，为保障广大考生报名考试权利，现将报名截止时间调整至 12 月 24 日 16:00 ，其他时间保持不变。 后续相关事宜将会陆续公布在合肥人事考试网，请考生及时关注。 合肥市公安局 2026 年 12 月 24 日 上一篇: 没有信息了 | 下一篇: 合肥市公安局2026年公开招聘警务辅助人员公告 [关闭] [打印] 办公地址：安徽省合肥市阜南路19号合肥人才大厦(七楼、八楼) 邮编：230001 中心简介 | 版权所有 | 地理位置图 | 业务联系电话 | 业务流程 | 皖公网安备 34010302002473号 合肥市人事考试中心 皖ICP备08100882号-1",
+      "summary": "🧪 正文未明确单列化学岗（建议点原文复核）",
+      "level": "folded",
+      "category": "info",
+      "eligibility": "check",
+      "eligibility_reason": "通用招考公告，待核对具体学科岗位表",
+      "comfort_tier": "normal",
+      "comfort_stars": 0,
+      "comfort_note": "",
+      "deadline": "",
+      "deadline_label": "",
+      "chem_count": 0,
+      "score": 50,
+      "pushed_feishu": 0,
+      "chem_positions": [],
+      "attachments": []
+    },
+    {
+      "id": 333,
+      "dedup_key": "item:b31eb9224067495b",
+      "title": "合肥高新区2026年公开招聘教育人才递补人员体检及考察安排公告",
+      "url": "https://gxq.hefei.gov.cn/ncgzj/tzgg/18998023.html",
+      "source_id": "dist_gaoxin",
+      "source_name": "高新区-农村工作局/教体公告",
+      "source_tier": "T1_DISTRICT",
+      "region": "高新区",
+      "published_at": "2026-12-24",
+      "fetched_at": "2026-12-24 20:31:27",
+      "raw_text": "",
+      "summary": "高新区招考相关通知，点击原文查看详情。",
+      "level": "folded",
+      "category": "info",
+      "eligibility": "check",
+      "eligibility_reason": "通用招考公告，待核对具体学科岗位表",
+      "comfort_tier": "normal",
+      "comfort_stars": 0,
+      "comfort_note": "",
+      "deadline": "",
+      "deadline_label": "",
+      "chem_count": 0,
+      "score": 44,
+      "pushed_feishu": 0,
+      "chem_positions": [],
+      "attachments": []
+    },
+    {
+      "id": 329,
+      "dedup_key": "item:cf7e041e7230c7bc",
+      "title": "2026年庐阳区中小学(幼儿园)教师初级职称评审通过人员公示",
+      "url": "http://www.hfly.net/xwzx/tzgg/1007012.html",
+      "source_id": "dist_luyang",
+      "source_name": "庐阳区-教体通知公告",
+      "source_tier": "T1_DISTRICT",
+      "region": "庐阳区",
+      "published_at": "2026-12-24",
+      "fetched_at": "2026-12-24 20:31:27",
+      "raw_text": "",
+      "summary": "庐阳区招考相关通知，点击原文查看详情。",
+      "level": "folded",
+      "category": "info",
+      "eligibility": "check",
+      "eligibility_reason": "通用招考公告，待核对具体学科岗位表",
+      "comfort_tier": "normal",
+      "comfort_stars": 0,
+      "comfort_note": "",
+      "deadline": "",
+      "deadline_label": "",
+      "chem_count": 0,
+      "score": 44,
+      "pushed_feishu": 0,
+      "chem_positions": [],
+      "attachments": []
+    },
+    {
+      "id": 332,
+      "dedup_key": "item:e788386d24f6df42",
+      "title": "2026年合肥师范学院拟聘人员公示",
+      "url": "https://ah.huatu.com/2026/1224/3316170.html",
+      "source_id": "wx_mirror_huatu",
+      "source_name": "安徽华图教师（公众号同源）",
+      "source_tier": "T2_WECHAT_MIRROR",
+      "region": "合肥全市",
+      "published_at": "2026-12-24",
+      "fetched_at": "2026-12-24 20:31:27",
+      "raw_text": "",
+      "summary": "合肥全市招考相关通知，点击原文查看详情。",
+      "level": "folded",
+      "category": "info",
+      "eligibility": "check",
+      "eligibility_reason": "过程/结果公示类，仅作考情参考",
+      "comfort_tier": "normal",
+      "comfort_stars": 0,
+      "comfort_note": "",
+      "deadline": "",
+      "deadline_label": "",
+      "chem_count": 0,
+      "score": 40,
+      "pushed_feishu": 0,
+      "chem_positions": [],
+      "attachments": []
+    },
+    {
+      "id": 331,
+      "dedup_key": "item:da95d3e09ac951f0",
+      "title": "2026年合肥高新区招聘教育人才递补人员体检及考察安排公告",
+      "url": "https://ah.huatu.com/2026/1224/3316173.html",
+      "source_id": "wx_mirror_huatu",
+      "source_name": "安徽华图教师（公众号同源）",
+      "source_tier": "T2_WECHAT_MIRROR",
+      "region": "高新区",
+      "published_at": "2026-12-24",
+      "fetched_at": "2026-12-24 20:31:27",
+      "raw_text": "",
+      "summary": "高新区招考相关通知，点击原文查看详情。",
+      "level": "folded",
+      "category": "info",
+      "eligibility": "check",
+      "eligibility_reason": "通用招考公告，待核对具体学科岗位表",
+      "comfort_tier": "normal",
+      "comfort_stars": 0,
+      "comfort_note": "",
+      "deadline": "",
+      "deadline_label": "",
+      "chem_count": 0,
+      "score": 40,
+      "pushed_feishu": 0,
+      "chem_positions": [],
+      "attachments": []
+    },
+    {
+      "id": 330,
+      "dedup_key": "item:d7a50a9784c7c81c",
+      "title": "2026年安徽师范大学音乐学院术科教师招聘考核公告",
+      "url": "https://ah.huatu.com/2026/1224/3316176.html",
+      "source_id": "wx_mirror_huatu",
+      "source_name": "安徽华图教师（公众号同源）",
+      "source_tier": "T2_WECHAT_MIRROR",
+      "region": "合肥全市",
+      "published_at": "2026-12-24",
+      "fetched_at": "2026-12-24 20:31:27",
+      "raw_text": "",
+      "summary": "👉 定位：合肥正式编制核心通告，重点盯紧报名与岗位表",
+      "level": "folded",
+      "category": "formal",
+      "eligibility": "check",
+      "eligibility_reason": "通用招考公告，待核对具体学科岗位表",
+      "comfort_tier": "normal",
+      "comfort_stars": 0,
+      "comfort_note": "",
+      "deadline": "",
+      "deadline_label": "",
+      "chem_count": 0,
+      "score": 40,
+      "pushed_feishu": 0,
+      "chem_positions": [],
+      "attachments": []
+    },
+    {
       "id": 327,
       "dedup_key": "item:c421ad282357d0bf",
       "title": "关于举办庐阳区第二届音乐教师教材作品情景剧比赛的通知",
@@ -4268,15 +4436,15 @@
       "summary": "附件实测抽出 1 条化学岗（涉及：4）。建议：核对附件化学岗明细（含化学岗，硕士+高中化学教资高匹配（仍需核对是否认070302））。",
       "level": "folded",
       "category": "info",
-      "eligibility": "eligible",
-      "eligibility_reason": "含化学岗，硕士+高中化学教资高匹配（仍需核对是否认070302）",
+      "eligibility": "check",
+      "eligibility_reason": "通用招考公告，待核对具体学科岗位表",
       "comfort_tier": "normal",
       "comfort_stars": 0,
       "comfort_note": "",
       "deadline": "",
       "deadline_label": "",
       "chem_count": 1,
-      "score": 85,
+      "score": 50,
       "pushed_feishu": 0,
       "chem_positions": [
         {
@@ -7529,10 +7697,10 @@
       "attachments": []
     },
     {
-      "id": 140,
-      "dedup_key": "item:ac0937fd43cdd995",
-      "title": "12 2026.02 乙巳蛇年，合肥一六八中学的守正创新卷 编者按： “鲲鹏展翅同风起，九万扶摇振皖中。”当2025年的时光卷轴缓缓收起，“十四五”圆满收官。回望远阔山河，合肥一六八中学始终在立德树人的沃土里深耕不辍，在实现教育高质量发展的",
-      "url": "http://www.hf168.net/col134/53703",
+      "id": 141,
+      "dedup_key": "item:b331e60abbf1c8a1",
+      "title": "18 2025.02 甲辰龙年，合肥一六八中学的弦歌奋进笺 编者按： 岁月不居，时节如流。合肥一六八中学自肇始以来，弦歌不辍，培育万千桃李。2024 年，于学校发展长河，又是熠熠生辉的一页。这一年，全体教职工同心聚力，群雁齐飞；这一年，教育",
+      "url": "http://www.hf168.net/col134/38025",
       "source_id": "school_hf168",
       "source_name": "合肥一六八中学官网（编外/校招）",
       "source_tier": "T3_SCHOOL",
@@ -7557,10 +7725,10 @@
       "attachments": []
     },
     {
-      "id": 141,
-      "dedup_key": "item:b331e60abbf1c8a1",
-      "title": "18 2025.02 甲辰龙年，合肥一六八中学的弦歌奋进笺 编者按： 岁月不居，时节如流。合肥一六八中学自肇始以来，弦歌不辍，培育万千桃李。2024 年，于学校发展长河，又是熠熠生辉的一页。这一年，全体教职工同心聚力，群雁齐飞；这一年，教育",
-      "url": "http://www.hf168.net/col134/38025",
+      "id": 140,
+      "dedup_key": "item:ac0937fd43cdd995",
+      "title": "12 2026.02 乙巳蛇年，合肥一六八中学的守正创新卷 编者按： “鲲鹏展翅同风起，九万扶摇振皖中。”当2025年的时光卷轴缓缓收起，“十四五”圆满收官。回望远阔山河，合肥一六八中学始终在立德树人的沃土里深耕不辍，在实现教育高质量发展的",
+      "url": "http://www.hf168.net/col134/53703",
       "source_id": "school_hf168",
       "source_name": "合肥一六八中学官网（编外/校招）",
       "source_tier": "T3_SCHOOL",
@@ -7571,15 +7739,15 @@
       "summary": "🧪 正文未明确单列化学岗（建议点原文复核） ｜ 🎓 条件：硬门槛：应届毕业生",
       "level": "folded",
       "category": "info",
-      "eligibility": "check",
-      "eligibility_reason": "通用招考公告，待核对具体学科岗位表",
+      "eligibility": "eligible",
+      "eligibility_reason": "含化学岗，硕士+高中化学教资高匹配（仍需核对是否认070302）",
       "comfort_tier": "normal",
       "comfort_stars": 0,
       "comfort_note": "",
       "deadline": "",
       "deadline_label": "",
       "chem_count": 1,
-      "score": 32,
+      "score": 67,
       "pushed_feishu": 0,
       "chem_positions": [],
       "attachments": []
@@ -9903,8 +10071,8 @@
   ],
   "health": [
     {
-      "id": 646,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 674,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "hf_pta",
       "source_name": "合肥人事考试网",
       "source_tier": "T1_CORE",
@@ -9913,8 +10081,8 @@
       "message": "HTTP 直连成功，匹配 22 条"
     },
     {
-      "id": 656,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 684,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "hf_jszp",
       "source_name": "合肥市中小学教师招聘考试网",
       "source_tier": "T1_CORE",
@@ -9923,8 +10091,8 @@
       "message": "抓取成功，匹配 5 条"
     },
     {
-      "id": 657,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 685,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "hf_jyj",
       "source_name": "合肥市教育局-通知公告",
       "source_tier": "T1_CORE",
@@ -9933,8 +10101,8 @@
       "message": "抓取成功，匹配 6 条"
     },
     {
-      "id": 647,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 675,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "ah_pta",
       "source_name": "安徽省人事考试网",
       "source_tier": "T1_CORE",
@@ -9943,8 +10111,8 @@
       "message": "HTTP 直连成功，匹配 4 条"
     },
     {
-      "id": 645,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 673,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "ah_jyt",
       "source_name": "安徽省教育厅-通知公告",
       "source_tier": "T1_CORE",
@@ -9953,18 +10121,18 @@
       "message": "HTTP 直连成功，匹配 11 条"
     },
     {
-      "id": 663,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 691,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_baohe",
       "source_name": "包河区-教体局专题公告",
       "source_tier": "T1_DISTRICT",
-      "status": "warn",
-      "items_found": 0,
-      "message": "页面已加载，当前无新增教师招考条目"
+      "status": "ok",
+      "items_found": 5,
+      "message": "抓取成功，匹配 5 条"
     },
     {
-      "id": 661,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 689,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_chaohu",
       "source_name": "巢湖市-教体局公开栏",
       "source_tier": "T1_DISTRICT",
@@ -9973,8 +10141,8 @@
       "message": "页面已加载，当前无新增教师招考条目"
     },
     {
-      "id": 662,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 690,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_lujiang",
       "source_name": "庐江县-政府/教体公告",
       "source_tier": "T1_DISTRICT",
@@ -9983,8 +10151,8 @@
       "message": "页面已加载，当前无新增教师招考条目"
     },
     {
-      "id": 648,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 676,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_luyang",
       "source_name": "庐阳区-教体通知公告",
       "source_tier": "T1_DISTRICT",
@@ -9993,8 +10161,8 @@
       "message": "HTTP 直连成功，匹配 4 条"
     },
     {
-      "id": 669,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 697,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_xinzhan",
       "source_name": "新站高新区-人事招考公告",
       "source_tier": "T1_DISTRICT",
@@ -10003,8 +10171,8 @@
       "message": "抓取成功，匹配 15 条"
     },
     {
-      "id": 665,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 693,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_yaohai",
       "source_name": "瑶海区-政府/教体公告",
       "source_tier": "T1_DISTRICT",
@@ -10013,8 +10181,8 @@
       "message": "页面已加载，当前无新增教师招考条目"
     },
     {
-      "id": 668,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 696,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_jingkai",
       "source_name": "经开区-教育专题公告",
       "source_tier": "T1_DISTRICT",
@@ -10023,8 +10191,8 @@
       "message": "抓取成功，匹配 14 条"
     },
     {
-      "id": 659,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 687,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_feidong",
       "source_name": "肥东县-教体公告",
       "source_tier": "T1_DISTRICT",
@@ -10033,18 +10201,18 @@
       "message": "页面已加载，当前无新增教师招考条目"
     },
     {
-      "id": 658,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 686,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_feixi",
       "source_name": "肥西县-公告通知（高优保底）",
       "source_tier": "T1_DISTRICT",
-      "status": "ok",
-      "items_found": 9,
-      "message": "抓取成功，匹配 9 条"
+      "status": "warn",
+      "items_found": 0,
+      "message": "页面已加载，当前无新增教师招考条目"
     },
     {
-      "id": 664,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 692,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_shushan",
       "source_name": "蜀山区-教体局通知公告",
       "source_tier": "T1_DISTRICT",
@@ -10053,8 +10221,8 @@
       "message": "页面已加载，当前无新增教师招考条目"
     },
     {
-      "id": 660,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 688,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_changfeng",
       "source_name": "长丰县-教体公告",
       "source_tier": "T1_DISTRICT",
@@ -10063,18 +10231,18 @@
       "message": "页面已加载，当前无新增教师招考条目"
     },
     {
-      "id": 666,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 694,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_gaoxin",
       "source_name": "高新区-农村工作局/教体公告",
       "source_tier": "T1_DISTRICT",
       "status": "ok",
-      "items_found": 5,
-      "message": "抓取成功，匹配 5 条"
+      "items_found": 6,
+      "message": "抓取成功，匹配 6 条"
     },
     {
-      "id": 667,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 695,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "dist_gaoxin_main",
       "source_name": "高新区-通知公告主栏（教育人才）",
       "source_tier": "T1_DISTRICT",
@@ -10083,8 +10251,8 @@
       "message": "页面已加载，当前无新增教师招考条目"
     },
     {
-      "id": 671,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 699,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "wx_zhihu_global",
       "source_name": "全网招考与考情雷达（免Docker · zhihu-cli）",
       "source_tier": "T2_WECHAT",
@@ -10093,8 +10261,8 @@
       "message": "全网检索命中 17 条（含零散校招与考情解析）"
     },
     {
-      "id": 672,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 700,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "wx_weread_mp",
       "source_name": "微信读书公众号直拉（纯Python免Docker）",
       "source_tier": "T2_WECHAT",
@@ -10103,8 +10271,8 @@
       "message": "可选增强：如需直拉指定公众号本体，运行 python3 src/wechat_login.py 微信扫3秒码即可（零Docker）"
     },
     {
-      "id": 670,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 698,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "wx_mirror_bendibao",
       "source_name": "合肥本地宝（公众号同源·教育）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10113,8 +10281,8 @@
       "message": "抓取成功，匹配 11 条"
     },
     {
-      "id": 650,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 678,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "wx_mirror_offcn",
       "source_name": "安徽中公教师（公众号同源）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10123,8 +10291,8 @@
       "message": "HTTP 直连成功，匹配 22 条"
     },
     {
-      "id": 649,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 677,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "wx_mirror_huatu",
       "source_name": "安徽华图教师（公众号同源）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10133,8 +10301,8 @@
       "message": "HTTP 直连成功，匹配 22 条"
     },
     {
-      "id": 653,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 681,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "agg_ahteacher",
       "source_name": "安徽教师招考网（公众号同源）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10143,8 +10311,8 @@
       "message": "HTTP 直连成功，匹配 14 条"
     },
     {
-      "id": 652,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 680,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "wx_mirror_shichu",
       "source_name": "师出教育（安徽本土公众号同源）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10153,8 +10321,8 @@
       "message": "HTTP 直连成功，匹配 22 条"
     },
     {
-      "id": 651,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 679,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "wx_mirror_zhengshuo",
       "source_name": "正说教育（本地考情公众号同源）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10163,8 +10331,8 @@
       "message": "HTTP 直连成功，匹配 22 条"
     },
     {
-      "id": 654,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 682,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "school_hfyz",
       "source_name": "合肥一中集团官网（编外/校招）",
       "source_tier": "T3_SCHOOL",
@@ -10173,14 +10341,14 @@
       "message": "页面可达，当前无新增教师招考条目"
     },
     {
-      "id": 655,
-      "run_at": "2026-12-24 08:30:05",
+      "id": 683,
+      "run_at": "2026-12-24 20:30:05",
       "source_id": "school_hf168",
       "source_name": "合肥一六八中学官网（编外/校招）",
       "source_tier": "T3_SCHOOL",
       "status": "ok",
-      "items_found": 10,
-      "message": "HTTP 直连成功，匹配 10 条"
+      "items_found": 9,
+      "message": "HTTP 直连成功，匹配 9 条"
     }
   ],
   "historical": {
