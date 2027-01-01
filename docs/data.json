@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 20:30",
+  "generated_at": "2027-01-01 08:38",
   "mode": "daily",
   "candidate": {
     "name": "合肥高中化学考编雷达",
@@ -23,8 +23,8 @@
     "mandarin": "二级乙等"
   },
   "current_phase": {
-    "name": "专项突破期（淡季安心备考）",
-    "action": "当前无正式编报名操作。重点攻克：化学实验题 + 4类化学教学设计 + 教综主观题模板；留意寒假前名校编外跳板岗。"
+    "name": "真题模考 + 盯省大纲期",
+    "action": "限时刷近 5 年安徽统考/合肥单招真题；2月底紧盯安徽省教育厅发布《2027笔试大纲》（合肥单招沿用）。"
   },
   "long_term_principles": [
     {
@@ -10608,8 +10608,8 @@
   ],
   "health": [
     {
-      "id": 1066,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1094,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "hf_pta",
       "source_name": "合肥人事考试网",
       "source_tier": "T1_CORE",
@@ -10618,8 +10618,8 @@
       "message": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
     },
     {
-      "id": 1076,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1104,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "hf_jszp",
       "source_name": "合肥市中小学教师招聘考试网",
       "source_tier": "T1_CORE",
@@ -10628,8 +10628,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://hfjszp.hfjyyun.net.cn/jszkw/\nCall log"
     },
     {
-      "id": 1077,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1105,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "hf_jyj",
       "source_name": "合肥市教育局-通知公告",
       "source_tier": "T1_CORE",
@@ -10638,8 +10638,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://jyj.hefei.gov.cn/jydt/tzgg/index.html"
     },
     {
-      "id": 1067,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1095,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "ah_pta",
       "source_name": "安徽省人事考试网",
       "source_tier": "T1_CORE",
@@ -10648,8 +10648,8 @@
       "message": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
     },
     {
-      "id": 1065,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1093,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "ah_jyt",
       "source_name": "安徽省教育厅-通知公告",
       "source_tier": "T1_CORE",
@@ -10658,8 +10658,8 @@
       "message": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
     },
     {
-      "id": 1083,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1111,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_baohe",
       "source_name": "包河区-教体局专题公告",
       "source_tier": "T1_DISTRICT",
@@ -10668,8 +10668,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.baohe.gov.cn/jytyjzt/tzgg/index.h"
     },
     {
-      "id": 1081,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1109,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_chaohu",
       "source_name": "巢湖市-教体局公开栏",
       "source_tier": "T1_DISTRICT",
@@ -10678,8 +10678,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.chaohu.gov.cn/public/column/17961"
     },
     {
-      "id": 1082,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1110,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_lujiang",
       "source_name": "庐江县-政府/教体公告",
       "source_tier": "T1_DISTRICT",
@@ -10688,8 +10688,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.lj.gov.cn/\nCall log:\n  - navigati"
     },
     {
-      "id": 1068,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1096,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_luyang",
       "source_name": "庐阳区-教体通知公告",
       "source_tier": "T1_DISTRICT",
@@ -10698,8 +10698,8 @@
       "message": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
     },
     {
-      "id": 1089,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1117,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_xinzhan",
       "source_name": "新站高新区-人事招考公告",
       "source_tier": "T1_DISTRICT",
@@ -10708,8 +10708,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://hfxz.hefei.gov.cn/tzgg/tzgg/rsxx/inde"
     },
     {
-      "id": 1085,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1113,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_yaohai",
       "source_name": "瑶海区-政府/教体公告",
       "source_tier": "T1_DISTRICT",
@@ -10718,8 +10718,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.hfyaohai.gov.cn/\nCall log:\n  - na"
     },
     {
-      "id": 1088,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1116,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_jingkai",
       "source_name": "经开区-教育专题公告",
       "source_tier": "T1_DISTRICT",
@@ -10728,8 +10728,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://hetda.hefei.gov.cn/xwzx/ztzl/jkjy/tzg"
     },
     {
-      "id": 1079,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1107,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_feidong",
       "source_name": "肥东县-教体公告",
       "source_tier": "T1_DISTRICT",
@@ -10738,8 +10738,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.feidong.gov.cn/\nCall log:\n  - nav"
     },
     {
-      "id": 1078,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1106,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_feixi",
       "source_name": "肥西县-公告通知（高优保底）",
       "source_tier": "T1_DISTRICT",
@@ -10748,8 +10748,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ahfeixi.gov.cn/zwgk/ggtz/index.ht"
     },
     {
-      "id": 1084,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1112,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_shushan",
       "source_name": "蜀山区-教体局通知公告",
       "source_tier": "T1_DISTRICT",
@@ -10758,8 +10758,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.hfss.gov.cn/zqdh/jytyj/tzgg/index"
     },
     {
-      "id": 1080,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1108,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_changfeng",
       "source_name": "长丰县-教体公告",
       "source_tier": "T1_DISTRICT",
@@ -10768,8 +10768,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.changfeng.gov.cn/\nCall log:\n  - n"
     },
     {
-      "id": 1086,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1114,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_gaoxin",
       "source_name": "高新区-农村工作局/教体公告",
       "source_tier": "T1_DISTRICT",
@@ -10778,8 +10778,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://gxq.hefei.gov.cn/ncgzj/tzgg/index.htm"
     },
     {
-      "id": 1087,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1115,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "dist_gaoxin_main",
       "source_name": "高新区-通知公告主栏（教育人才）",
       "source_tier": "T1_DISTRICT",
@@ -10788,8 +10788,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://gxq.hefei.gov.cn/tzgg/index.html\nCall"
     },
     {
-      "id": 1091,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1119,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "wx_zhihu_global",
       "source_name": "全网招考与考情雷达（免Docker · zhihu-cli）",
       "source_tier": "T2_WECHAT",
@@ -10798,8 +10798,8 @@
       "message": "本次全网检索暂无返回"
     },
     {
-      "id": 1092,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1120,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "wx_weread_mp",
       "source_name": "微信读书公众号直拉（纯Python免Docker）",
       "source_tier": "T2_WECHAT",
@@ -10808,8 +10808,8 @@
       "message": "可选增强：如需直拉指定公众号本体，运行 python3 src/wechat_login.py 微信扫3秒码即可（零Docker）"
     },
     {
-      "id": 1090,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1118,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "wx_mirror_bendibao",
       "source_name": "合肥本地宝（公众号同源·教育）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10818,8 +10818,8 @@
       "message": "抓取超时或异常: Page.goto: net::ERR_INTERNET_DISCONNECTED at http://hf.bendibao.com/edu/\nCall log:\n  - nav"
     },
     {
-      "id": 1070,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1098,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "wx_mirror_offcn",
       "source_name": "安徽中公教师（公众号同源）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10828,8 +10828,8 @@
       "message": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
     },
     {
-      "id": 1069,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1097,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "wx_mirror_huatu",
       "source_name": "安徽华图教师（公众号同源）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10838,8 +10838,8 @@
       "message": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
     },
     {
-      "id": 1073,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1101,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "agg_ahteacher",
       "source_name": "安徽教师招考网（公众号同源）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10848,8 +10848,8 @@
       "message": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
     },
     {
-      "id": 1072,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1100,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "wx_mirror_shichu",
       "source_name": "师出教育（安徽本土公众号同源）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10858,8 +10858,8 @@
       "message": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
     },
     {
-      "id": 1071,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1099,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "wx_mirror_zhengshuo",
       "source_name": "正说教育（本地考情公众号同源）",
       "source_tier": "T2_WECHAT_MIRROR",
@@ -10868,8 +10868,8 @@
       "message": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
     },
     {
-      "id": 1074,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1102,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "school_hfyz",
       "source_name": "合肥一中集团官网（编外/校招）",
       "source_tier": "T3_SCHOOL",
@@ -10878,8 +10878,8 @@
       "message": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
     },
     {
-      "id": 1075,
-      "run_at": "2026-12-31 20:30:00",
+      "id": 1103,
+      "run_at": "2027-01-01 08:38:43",
       "source_id": "school_hf168",
       "source_name": "合肥一六八中学官网（编外/校招）",
       "source_tier": "T3_SCHOOL",
